@@ -1,0 +1,48 @@
+{
+    "name": "basilbook/payway",
+    "description": "ABA PayWay for PHP: a KHQR for an amount (string or image), whether it was paid, refunds, and PayWay's signing. Framework-free, PSR-18. The PHP twin of @basilbook/payway.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["payway", "aba", "aba-bank", "khqr", "cambodia", "payments", "psr-18"],
+    "homepage": "https://github.com/basilbook/payway-php",
+    "authors": [
+        { "name": "BasilBook", "homepage": "https://github.com/basilbook" }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "ext-openssl": "*",
+        "basilbook/khqr": "^0.1",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.1 || ^2.0"
+    },
+    "require-dev": {
+        "guzzlehttp/guzzle": "^7.8",
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "suggest": {
+        "guzzlehttp/guzzle": "Used as the HTTP client when you do not pass a PSR-18 client of your own.",
+        "ext-gd": "To draw a KHQR picture when PayWay sends none (format 'image')."
+    },
+    "autoload": {
+        "psr-4": { "BasilBook\\Payway\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "BasilBook\\Payway\\Tests\\": "tests/" }
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../khqr",
+            "options": { "symlink": false, "versions": { "basilbook/khqr": "0.1.0" } }
+        }
+    ],
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

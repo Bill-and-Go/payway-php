@@ -1,0 +1,2212 @@
+{
+  "_source": "Made by packages/php-vectors.mjs from the built @basilbook TypeScript packages. Do not edit by hand: change the TypeScript and run it again.",
+  "now": "2026-11-15T03:04:05.000Z",
+  "config": {
+    "merchantId": "ec000262",
+    "apiKey": "api-key-for-vectors",
+    "sandbox": true
+  },
+  "refundKey": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+  "generateQr": [
+    {
+      "name": "dollars",
+      "params": {
+        "amount": 450,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector1"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\",\"message\":\"Success\"},\"qrString\":\"00020101021229\"}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "bqvector1",
+        "qr": "00020101021229",
+        "expiresAt": 1794712145000
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector1",
+            "amount": 4.5,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "Vl8YxdyfSt8e5lk7d+LuYZz9rt9nRF5cuT8rEaT9cAjnV5Zifxuvw7ZsBT7Rb9WBBRXYBMx7JCIUFE16DpkOrw=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "whole dollars",
+      "params": {
+        "amount": 500,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector2"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\",\"message\":\"Success\"},\"qrString\":\"00020101021229\"}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "bqvector2",
+        "qr": "00020101021229",
+        "expiresAt": 1794712145000
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector2",
+            "amount": 5,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "LI97X8cZJ5ctQY94N5flvuHC7c94NIUem/4mq4vEcRZu/wQnSYJSD7CD5L14REZwciEhV0Bgr2sy1P5M90aP6Q=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "riel, an hour",
+      "params": {
+        "amount": 20900,
+        "currency": "KHR",
+        "lifetimeMin": 60,
+        "tranId": "bqvector3"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\"},\"qrString\":\"q\"}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "bqvector3",
+        "qr": "q",
+        "expiresAt": 1794715445000
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector3",
+            "amount": 20900,
+            "currency": "KHR",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 60,
+            "qr_image_template": "template3_color",
+            "hash": "gt7T7pHoqoOGd97QF6lWmCtjlHbYgO/QzsVDMaTEh1YSLiDeaGLFeqwXiSQxnQP/vF0QSPmtwOENQU+O//od8g=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "a cent",
+      "params": {
+        "amount": 1,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector4"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\",\"message\":\"Success\"},\"qrString\":\"00020101021229\"}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "bqvector4",
+        "qr": "00020101021229",
+        "expiresAt": 1794712145000
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector4",
+            "amount": 0.01,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "PzzbnFbKb/HGA7FE1Qrp2SFN87rc/CENeaHF8TJWkAb4GDi8+DJ3cFQd20onJN7xi8BBshkgatJ3X2N8l2/xQQ=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "ten cents, own template",
+      "params": {
+        "amount": 10,
+        "currency": "USD",
+        "lifetimeMin": 3,
+        "tranId": "bqvector5",
+        "template": "template1"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\",\"message\":\"Success\"},\"qrString\":\"00020101021229\"}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "bqvector5",
+        "qr": "00020101021229",
+        "expiresAt": 1794712025000
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector5",
+            "amount": 0.1,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 3,
+            "qr_image_template": "template1",
+            "hash": "TtJRRjfOzNu99mX2gGcWjTHnU+TR/sEAXzgZ9NVrXeKar9gLUTUL/9KFsmeu9h3lFgMkf/91zrpiYs4U4Qo9XA=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "production",
+      "extra": {
+        "sandbox": false
+      },
+      "params": {
+        "amount": 450,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector6"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\",\"message\":\"Success\"},\"qrString\":\"00020101021229\"}"
+        }
+      ],
+      "result": {
+        "tranId": "bqvector6",
+        "qr": "00020101021229",
+        "expiresAt": 1794712145000
+      },
+      "requests": [
+        {
+          "url": "https://checkout.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector6",
+            "amount": 4.5,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "mHPeMYGZqILrtlFB0oajlFpO7YdZ4L+zxINQegwSKX9s7Ik56b1saMSmGjIVxj4CWL1v8Xu+jWAIMSFp4YcsXg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "own host",
+      "extra": {
+        "baseUrl": "https://proxy.test/"
+      },
+      "params": {
+        "amount": 450,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector7"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\",\"message\":\"Success\"},\"qrString\":\"00020101021229\"}"
+        }
+      ],
+      "result": {
+        "tranId": "bqvector7",
+        "qr": "00020101021229",
+        "expiresAt": 1794712145000
+      },
+      "requests": [
+        {
+          "url": "https://proxy.test/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector7",
+            "amount": 4.5,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "NBNuE+kPW3w7hENU9Br23jJ9ECASakiAcVzs94cLmW3c4ukYuVDL8WwIdQtbL3qq8VNHTZ4EXjZbBADPioloaA=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "links kept",
+      "params": {
+        "amount": 250,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector8"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\",\"message\":\"Success\"},\"qrString\":\"00020101021229\",\"abapay_deeplink\":\"abamobilebank://ababank.com?type=payway&qrcode=000201\",\"checkout_qr_url\":\"https://checkout-uat.payway.com.kh/eyJ0\"}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "bqvector8",
+        "qr": "00020101021229",
+        "expiresAt": 1794712145000,
+        "deeplink": "abamobilebank://ababank.com?type=payway&qrcode=000201",
+        "checkoutUrl": "https://checkout-uat.payway.com.kh/eyJ0"
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector8",
+            "amount": 2.5,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "ITDg3nI0VjeBHPMmEaqQlSZxaGsxw7IgsKlH28kRrnHL6VNvO3NSY/lZoS1wmQr3aH5qq3wGrKKgiwkleIFamA=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "links dropped",
+      "params": {
+        "amount": 250,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector9"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\",\"message\":\"Success\"},\"qrString\":\"00020101021229\",\"abapay_deeplink\":\"https://evil.example/x\",\"checkout_qr_url\":\"https://checkout.payway.com.kh:443/eyJ\"}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "bqvector9",
+        "qr": "00020101021229",
+        "expiresAt": 1794712145000
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector9",
+            "amount": 2.5,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "dMYijjESIwMV4AMWFY6tsvNM6SOe+uvSatm1YkEM4RfzHU58L+pwMd/OM6vN4ppOO4oqzmIGPBxsCHuC12XvMg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "PayWay image",
+      "params": {
+        "amount": 250,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector10",
+        "format": "image"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\",\"message\":\"Success\"},\"qrString\":\"00020101021229\",\"qrImage\":\"data:image/png;base64,iVBORw0KGgo=\"}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "bqvector10",
+        "qr": "00020101021229",
+        "expiresAt": 1794712145000,
+        "image": "data:image/png;base64,iVBORw0KGgo=",
+        "imageFrom": "payway"
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector10",
+            "amount": 2.5,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "7lX9DOLre3Z2EFwkqc1zhAb9/fPbsAsBfoyPex1Qc7GJpNittq99RbDQ9UqVdPdg419LyaECS9JXtxJmkJ27Kg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "drawn image",
+      "params": {
+        "amount": 250,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector11",
+        "format": "image"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\",\"message\":\"Success\"},\"qrString\":\"00020101021229\",\"qrImage\":\"iVBORw0KGgo=\"}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "bqvector11",
+        "qr": "00020101021229",
+        "expiresAt": 1794712145000,
+        "image": "data:image/png;base64,",
+        "imageFrom": "drawn"
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector11",
+            "amount": 2.5,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "e4aCb8pc3ykGQ+DFtN2nsrBriQWWJVjjjKz9d81UHhehRhLaXV/o2E1LC6zb2TZF6W1ru2rEwSv+2GoAVkSROQ=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "image not asked",
+      "params": {
+        "amount": 250,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector12"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\",\"message\":\"Success\"},\"qrString\":\"00020101021229\",\"qrImage\":\"data:image/png;base64,iVBORw0KGgo=\"}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "bqvector12",
+        "qr": "00020101021229",
+        "expiresAt": 1794712145000
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector12",
+            "amount": 2.5,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "KoDbGsZJkMbYhukUB9P/s2SPOgM0unebM7Kf9e4NxMAWeg/jcdi+0dNnQ6qwAVD5s9Z0w6pP228TBb11StwvAw=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refused with words",
+      "params": {
+        "amount": 100,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector13"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"23\",\"message\":\"KHQR is not enabled\"}}"
+        }
+      ],
+      "extra": {},
+      "error": "PaywayRefused",
+      "message": "PayWay did not make the QR (code 23): KHQR is not enabled",
+      "paywayCode": "23",
+      "paywayMessage": "KHQR is not enabled",
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector13",
+            "amount": 1,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "2ixPK8eg1eWxQy4PGmIdqyVEt381I6Vk92UcXIkrY+XWvnnnvMl6cIPgw7BHU0NXoaVE4oWm9ScFkY218tA8fg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refused, code as number",
+      "params": {
+        "amount": 100,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector14"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":6}}"
+        }
+      ],
+      "extra": {},
+      "error": "PaywayRefused",
+      "message": "PayWay did not make the QR (code 6)",
+      "paywayCode": "6",
+      "paywayMessage": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector14",
+            "amount": 1,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "xKT7SbKb+gY6Y9rEQp6f2WMaVmSSZZPcyIiHikc5jMoXkUsFi1t0w4HVXhTsQkmIIVZq0GAKatoRvDRRGW6I8A=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "success with no QR",
+      "params": {
+        "amount": 100,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector15"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\"}}"
+        }
+      ],
+      "extra": {},
+      "error": "PaywayRefused",
+      "message": "PayWay did not make the QR (code 0)",
+      "paywayCode": "0",
+      "paywayMessage": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector15",
+            "amount": 1,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "VN6eZOfkyXKQJBiYubRCaOYS+v8GtV9bLi4cmIVgpgeZimx5Q9jhHYl1tOv+1KFqVj0KRip/bUIadJA4IXxHAQ=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "no status",
+      "params": {
+        "amount": 100,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector16"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"qrString\":\"q\"}"
+        }
+      ],
+      "extra": {},
+      "error": "PaywayRefused",
+      "message": "PayWay did not make the QR",
+      "paywayCode": "",
+      "paywayMessage": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector16",
+            "amount": 1,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "z7eoMrex072Of7Ddp/Njw7IkPwSzeZRjxMzWRemqH6gnWRnZhBLxHfP0rFG5HfSdCo3rz5K8FCfB6q72OkEJew=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "not JSON",
+      "params": {
+        "amount": 100,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector17"
+      },
+      "answers": [
+        {
+          "status": 502,
+          "body": "<html>"
+        }
+      ],
+      "extra": {},
+      "error": "PaywayUnreachable",
+      "message": "PayWay did not answer generate-qr",
+      "status": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector17",
+            "amount": 1,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "gSzbiUhLsvvbpP0ZdPSJqaqb61rxiaePGHCpdXvPHLYvkB8OcU9TyzE5kWPXqRF7j3frxdzEKOH7Lro7AIWPCg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "no answer",
+      "params": {
+        "amount": 100,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector18"
+      },
+      "answers": [
+        null
+      ],
+      "extra": {},
+      "error": "PaywayUnreachable",
+      "message": "PayWay did not answer generate-qr",
+      "status": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqvector18",
+            "amount": 1,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "hash": "nMwJWZszDLqEsE0VSUBGKzaZlvscJXLM2ljbuSuR0n/FEE7KBLsjb8OWsuvkntCpCp1KaQPej9mITtglnRJppQ=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": [
+        [
+          "warn",
+          "PayWay /api/payment-gateway/v1/payments/generate-qr did not answer: offline"
+        ]
+      ]
+    },
+    {
+      "name": "not a KHQR money",
+      "params": {
+        "amount": 100,
+        "currency": "THB",
+        "lifetimeMin": 5,
+        "tranId": "bqvector19"
+      },
+      "answers": [],
+      "extra": {},
+      "error": "PaywayInput",
+      "message": "ABA PayWay QR takes riel and US dollars only, not THB",
+      "problem": "currency",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "not a format",
+      "params": {
+        "amount": 100,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqvector20",
+        "format": "gif"
+      },
+      "answers": [],
+      "extra": {},
+      "error": "PaywayInput",
+      "message": "A QR is asked as 'string' or 'image', not 'gif'",
+      "problem": "format",
+      "requests": [],
+      "logs": []
+    }
+  ],
+  "checkTransaction": [
+    {
+      "name": "paid",
+      "tranId": "bq1",
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\",\"message\":\"Success!\"},\"data\":{\"payment_status_code\":0,\"payment_status\":\"APPROVED\"}}"
+        }
+      ],
+      "result": {
+        "status": "paid",
+        "paymentStatusCode": 0,
+        "paymentStatus": "APPROVED",
+        "refunded": 0,
+        "data": {
+          "payment_status_code": 0,
+          "payment_status": "APPROVED"
+        }
+      },
+      "checkQr": "paid",
+      "refundedSoFar": 0,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "failed 3",
+      "tranId": "bq1",
+      "currency": null,
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\",\"message\":\"Success!\"},\"data\":{\"payment_status_code\":3}}"
+        }
+      ],
+      "result": {
+        "status": "failed",
+        "paymentStatusCode": 3,
+        "paymentStatus": null,
+        "refunded": null,
+        "data": {
+          "payment_status_code": 3
+        }
+      },
+      "checkQr": "failed",
+      "refundedSoFar": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "failed 7",
+      "tranId": "bq1",
+      "currency": null,
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\",\"message\":\"Success!\"},\"data\":{\"payment_status_code\":7}}"
+        }
+      ],
+      "result": {
+        "status": "failed",
+        "paymentStatusCode": 7,
+        "paymentStatus": null,
+        "refunded": null,
+        "data": {
+          "payment_status_code": 7
+        }
+      },
+      "checkQr": "failed",
+      "refundedSoFar": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "pending 2",
+      "tranId": "bq1",
+      "currency": null,
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\",\"message\":\"Success!\"},\"data\":{\"payment_status_code\":2}}"
+        }
+      ],
+      "result": {
+        "status": "pending",
+        "paymentStatusCode": 2,
+        "paymentStatus": null,
+        "refunded": null,
+        "data": {
+          "payment_status_code": 2
+        }
+      },
+      "checkQr": "pending",
+      "refundedSoFar": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refunded",
+      "tranId": "bq1",
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\",\"message\":\"Success!\"},\"data\":{\"payment_status_code\":4,\"payment_status\":\"REFUNDED\",\"refund_amount\":0.1}}"
+        }
+      ],
+      "result": {
+        "status": "pending",
+        "paymentStatusCode": 4,
+        "paymentStatus": "REFUNDED",
+        "refunded": 10,
+        "data": {
+          "payment_status_code": 4,
+          "payment_status": "REFUNDED",
+          "refund_amount": 0.1
+        }
+      },
+      "checkQr": "pending",
+      "refundedSoFar": 10,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refunded riel",
+      "tranId": "bq1",
+      "currency": "KHR",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\",\"message\":\"Success!\"},\"data\":{\"payment_status_code\":4,\"refund_amount\":1000}}"
+        }
+      ],
+      "result": {
+        "status": "pending",
+        "paymentStatusCode": 4,
+        "paymentStatus": null,
+        "refunded": 1000,
+        "data": {
+          "payment_status_code": 4,
+          "refund_amount": 1000
+        }
+      },
+      "checkQr": "pending",
+      "refundedSoFar": 1000,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refund as text",
+      "tranId": "bq1",
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\",\"message\":\"Success!\"},\"data\":{\"payment_status_code\":4,\"refund_amount\":\" 1.5 \"}}"
+        }
+      ],
+      "result": {
+        "status": "pending",
+        "paymentStatusCode": 4,
+        "paymentStatus": null,
+        "refunded": 150,
+        "data": {
+          "payment_status_code": 4,
+          "refund_amount": " 1.5 "
+        }
+      },
+      "checkQr": "pending",
+      "refundedSoFar": 150,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refund empty text",
+      "tranId": "bq1",
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\",\"message\":\"Success!\"},\"data\":{\"payment_status_code\":0,\"refund_amount\":\"\"}}"
+        }
+      ],
+      "result": {
+        "status": "paid",
+        "paymentStatusCode": 0,
+        "paymentStatus": null,
+        "refunded": 0,
+        "data": {
+          "payment_status_code": 0,
+          "refund_amount": ""
+        }
+      },
+      "checkQr": "paid",
+      "refundedSoFar": 0,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refund null",
+      "tranId": "bq1",
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\",\"message\":\"Success!\"},\"data\":{\"payment_status_code\":0,\"refund_amount\":null}}"
+        }
+      ],
+      "result": {
+        "status": "paid",
+        "paymentStatusCode": 0,
+        "paymentStatus": null,
+        "refunded": 0,
+        "data": {
+          "payment_status_code": 0,
+          "refund_amount": null
+        }
+      },
+      "checkQr": "paid",
+      "refundedSoFar": 0,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refund none",
+      "tranId": "bq1",
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\",\"message\":\"Success!\"},\"data\":{\"payment_status_code\":0}}"
+        }
+      ],
+      "result": {
+        "status": "paid",
+        "paymentStatusCode": 0,
+        "paymentStatus": null,
+        "refunded": 0,
+        "data": {
+          "payment_status_code": 0
+        }
+      },
+      "checkQr": "paid",
+      "refundedSoFar": 0,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refund unreadable",
+      "tranId": "bq1",
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\",\"message\":\"Success!\"},\"data\":{\"payment_status_code\":4,\"refund_amount\":\"abc\"}}"
+        }
+      ],
+      "result": {
+        "status": "pending",
+        "paymentStatusCode": 4,
+        "paymentStatus": null,
+        "refunded": null,
+        "data": {
+          "payment_status_code": 4,
+          "refund_amount": "abc"
+        }
+      },
+      "checkQr": "pending",
+      "refundedSoFar": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refund true",
+      "tranId": "bq1",
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\",\"message\":\"Success!\"},\"data\":{\"payment_status_code\":4,\"refund_amount\":true}}"
+        }
+      ],
+      "result": {
+        "status": "pending",
+        "paymentStatusCode": 4,
+        "paymentStatus": null,
+        "refunded": null,
+        "data": {
+          "payment_status_code": 4,
+          "refund_amount": true
+        }
+      },
+      "checkQr": "pending",
+      "refundedSoFar": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "code as text",
+      "tranId": "bq1",
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\",\"message\":\"Success!\"},\"data\":{\"payment_status_code\":\"0\"}}"
+        }
+      ],
+      "result": {
+        "status": "pending",
+        "paymentStatusCode": null,
+        "paymentStatus": null,
+        "refunded": 0,
+        "data": {
+          "payment_status_code": "0"
+        }
+      },
+      "checkQr": "pending",
+      "refundedSoFar": 0,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "no data",
+      "tranId": "bq1",
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\"}}"
+        }
+      ],
+      "result": {
+        "status": "pending",
+        "paymentStatusCode": null,
+        "paymentStatus": null,
+        "refunded": null,
+        "data": {}
+      },
+      "checkQr": "pending",
+      "refundedSoFar": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "not found",
+      "tranId": "bq1",
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"6\",\"message\":\"Transaction not found\"}}"
+        }
+      ],
+      "result": null,
+      "checkQr": "pending",
+      "refundedSoFar": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "code as number",
+      "tranId": "bq1",
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":0},\"data\":{\"payment_status_code\":0}}"
+        }
+      ],
+      "result": null,
+      "checkQr": "pending",
+      "refundedSoFar": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "HTTP 500 not JSON",
+      "tranId": "bq1",
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 500,
+          "body": "nope"
+        }
+      ],
+      "result": null,
+      "checkQr": "pending",
+      "refundedSoFar": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "no answer",
+      "tranId": "bq1",
+      "currency": "USD",
+      "answers": [
+        null
+      ],
+      "result": null,
+      "checkQr": "pending",
+      "refundedSoFar": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/check-transaction-2",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bq1",
+            "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": [
+        [
+          "warn",
+          "PayWay /api/payment-gateway/v1/payments/check-transaction-2 did not answer: offline"
+        ]
+      ]
+    }
+  ],
+  "refund": [
+    {
+      "name": "refunded",
+      "tranId": "bq12345",
+      "amount": 250,
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"grand_total\":2.5,\"total_refunded\":2.5,\"currency\":\"USD\",\"transaction_status\":\"REFUNDED\",\"status\":{\"code\":\"00\",\"message\":\"Success!\"}}"
+        }
+      ],
+      "result": {
+        "kind": "refunded"
+      },
+      "requestKeys": [
+        [
+          "request_time",
+          "merchant_id",
+          "merchant_auth",
+          "hash"
+        ]
+      ],
+      "requestTime": "20261115030405",
+      "logs": []
+    },
+    {
+      "name": "refunded riel",
+      "tranId": "bq12345",
+      "amount": 20900,
+      "currency": "KHR",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\"}}"
+        }
+      ],
+      "result": {
+        "kind": "refunded"
+      },
+      "requestKeys": [
+        [
+          "request_time",
+          "merchant_id",
+          "merchant_auth",
+          "hash"
+        ]
+      ],
+      "requestTime": "20261115030405",
+      "logs": []
+    },
+    {
+      "name": "refused known",
+      "tranId": "bq12345",
+      "amount": 100,
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 403,
+          "body": "{\"status\":{\"code\":\"PTL181\",\"message\":\"Insufficient balance\"}}"
+        }
+      ],
+      "result": {
+        "kind": "refused",
+        "code": "PTL181",
+        "words": "There is not enough money in the shop’s PayWay account to refund it."
+      },
+      "requestKeys": [
+        [
+          "request_time",
+          "merchant_id",
+          "merchant_auth",
+          "hash"
+        ]
+      ],
+      "requestTime": "20261115030405",
+      "logs": []
+    },
+    {
+      "name": "refused new",
+      "tranId": "bq12345",
+      "amount": 100,
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 403,
+          "body": "{\"status\":{\"code\":\"PTL999\",\"message\":\"Something new\"}}"
+        }
+      ],
+      "result": {
+        "kind": "refused",
+        "code": "PTL999",
+        "words": "Something new"
+      },
+      "requestKeys": [
+        [
+          "request_time",
+          "merchant_id",
+          "merchant_auth",
+          "hash"
+        ]
+      ],
+      "requestTime": "20261115030405",
+      "logs": []
+    },
+    {
+      "name": "refused no words",
+      "tranId": "bq12345",
+      "amount": 100,
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 403,
+          "body": "{\"status\":{\"code\":\"PTL998\"}}"
+        }
+      ],
+      "result": {
+        "kind": "refused",
+        "code": "PTL998",
+        "words": "PayWay refused the refund (PTL998)."
+      },
+      "requestKeys": [
+        [
+          "request_time",
+          "merchant_id",
+          "merchant_auth",
+          "hash"
+        ]
+      ],
+      "requestTime": "20261115030405",
+      "logs": []
+    },
+    {
+      "name": "try again 168",
+      "tranId": "bq12345",
+      "amount": 100,
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 403,
+          "body": "{\"status\":{\"code\":\"PTL168\",\"message\":\"Concurrent request\"}}"
+        }
+      ],
+      "result": {
+        "kind": "no_answer"
+      },
+      "requestKeys": [
+        [
+          "request_time",
+          "merchant_id",
+          "merchant_auth",
+          "hash"
+        ]
+      ],
+      "requestTime": "20261115030405",
+      "logs": []
+    },
+    {
+      "name": "try again 11",
+      "tranId": "bq12345",
+      "amount": 100,
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":11}}"
+        }
+      ],
+      "result": {
+        "kind": "no_answer"
+      },
+      "requestKeys": [
+        [
+          "request_time",
+          "merchant_id",
+          "merchant_auth",
+          "hash"
+        ]
+      ],
+      "requestTime": "20261115030405",
+      "logs": []
+    },
+    {
+      "name": "no code",
+      "tranId": "bq12345",
+      "amount": 100,
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{}}"
+        }
+      ],
+      "result": {
+        "kind": "no_answer"
+      },
+      "requestKeys": [
+        [
+          "request_time",
+          "merchant_id",
+          "merchant_auth",
+          "hash"
+        ]
+      ],
+      "requestTime": "20261115030405",
+      "logs": []
+    },
+    {
+      "name": "not JSON",
+      "tranId": "bq12345",
+      "amount": 100,
+      "currency": "USD",
+      "answers": [
+        {
+          "status": 502,
+          "body": "<html>"
+        }
+      ],
+      "result": {
+        "kind": "no_answer"
+      },
+      "requestKeys": [
+        [
+          "request_time",
+          "merchant_id",
+          "merchant_auth",
+          "hash"
+        ]
+      ],
+      "requestTime": "20261115030405",
+      "logs": []
+    },
+    {
+      "name": "no answer",
+      "tranId": "bq12345",
+      "amount": 100,
+      "currency": "USD",
+      "answers": [
+        null
+      ],
+      "result": {
+        "kind": "no_answer"
+      },
+      "requestKeys": [
+        [
+          "request_time",
+          "merchant_id",
+          "merchant_auth",
+          "hash"
+        ]
+      ],
+      "requestTime": "20261115030405",
+      "logs": [
+        [
+          "warn",
+          "PayWay /api/merchant-portal/merchant-access/online-transaction/refund did not answer: offline"
+        ]
+      ]
+    },
+    {
+      "name": "no refund key",
+      "tranId": "bq12345",
+      "amount": 100,
+      "currency": "USD",
+      "refundKey": null,
+      "answers": [],
+      "error": "PaywayConfig",
+      "message": "PayWay refunds need ABA's refund key (refundKey), as an RSA public key",
+      "requestKeys": [],
+      "requestTime": null,
+      "logs": []
+    },
+    {
+      "name": "empty refund key",
+      "tranId": "bq12345",
+      "amount": 100,
+      "currency": "USD",
+      "refundKey": "",
+      "answers": [],
+      "error": "PaywayConfig",
+      "message": "PayWay refunds need ABA's refund key (refundKey), as an RSA public key",
+      "requestKeys": [],
+      "requestTime": null,
+      "logs": []
+    },
+    {
+      "name": "not a key",
+      "tranId": "bq12345",
+      "amount": 100,
+      "currency": "USD",
+      "refundKey": "not a key",
+      "answers": [],
+      "error": "PaywayConfig",
+      "message": "PayWay refunds need ABA's refund key (refundKey), as an RSA public key",
+      "requestKeys": [],
+      "requestTime": null,
+      "logs": []
+    }
+  ],
+  "checkRefundDetails": [
+    {
+      "name": "ok PTL36",
+      "refundKey": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "probeTranId": "probe-with-a-long-name-here",
+      "answers": [
+        {
+          "status": 403,
+          "body": "{\"status\":{\"code\":\"PTL36\"}}"
+        }
+      ],
+      "result": {
+        "ok": true
+      },
+      "requestCount": 1
+    },
+    {
+      "name": "ok 00",
+      "refundKey": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "probeTranId": "probe-with-a-long-name-here",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"00\"}}"
+        }
+      ],
+      "result": {
+        "ok": true
+      },
+      "requestCount": 1
+    },
+    {
+      "name": "refused key",
+      "refundKey": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "probeTranId": "probe-with-a-long-name-here",
+      "answers": [
+        {
+          "status": 403,
+          "body": "{\"status\":{\"code\":\"PTL02\"}}"
+        }
+      ],
+      "result": {
+        "ok": false,
+        "problem": "refused_key",
+        "code": "PTL02"
+      },
+      "requestCount": 1
+    },
+    {
+      "name": "refused merchant",
+      "refundKey": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "probeTranId": "probe-with-a-long-name-here",
+      "answers": [
+        {
+          "status": 403,
+          "body": "{\"status\":{\"code\":\"PTL62\"}}"
+        }
+      ],
+      "result": {
+        "ok": false,
+        "problem": "refused_merchant",
+        "code": "PTL62"
+      },
+      "requestCount": 1
+    },
+    {
+      "name": "not set up",
+      "refundKey": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "probeTranId": "probe-with-a-long-name-here",
+      "answers": [
+        {
+          "status": 403,
+          "body": "{\"status\":{\"code\":\"PTL63\"}}"
+        }
+      ],
+      "result": {
+        "ok": false,
+        "problem": "not_set_up",
+        "code": "PTL63"
+      },
+      "requestCount": 1
+    },
+    {
+      "name": "busy",
+      "refundKey": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "probeTranId": "probe-with-a-long-name-here",
+      "answers": [
+        {
+          "status": 403,
+          "body": "{\"status\":{\"code\":\"PTL168\"}}"
+        }
+      ],
+      "result": {
+        "ok": false,
+        "problem": "no_answer",
+        "code": "PTL168"
+      },
+      "requestCount": 1
+    },
+    {
+      "name": "refused other",
+      "refundKey": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "probeTranId": "probe-with-a-long-name-here",
+      "answers": [
+        {
+          "status": 403,
+          "body": "{\"status\":{\"code\":\"PTL57\"}}"
+        }
+      ],
+      "result": {
+        "ok": false,
+        "problem": "refused",
+        "code": "PTL57"
+      },
+      "requestCount": 1
+    },
+    {
+      "name": "refused no code",
+      "refundKey": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "probeTranId": "probe-with-a-long-name-here",
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{}}"
+        }
+      ],
+      "result": {
+        "ok": false,
+        "problem": "refused",
+        "code": null
+      },
+      "requestCount": 1
+    },
+    {
+      "name": "no answer",
+      "refundKey": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "probeTranId": "probe-with-a-long-name-here",
+      "answers": [
+        null
+      ],
+      "result": {
+        "ok": false,
+        "problem": "no_answer",
+        "code": null
+      },
+      "requestCount": 1
+    },
+    {
+      "name": "no key",
+      "refundKey": null,
+      "probeTranId": null,
+      "answers": [],
+      "result": {
+        "ok": false,
+        "problem": "refund_key_bad",
+        "code": null
+      },
+      "requestCount": 0
+    },
+    {
+      "name": "bad key",
+      "refundKey": "nope",
+      "probeTranId": null,
+      "answers": [],
+      "result": {
+        "ok": false,
+        "problem": "refund_key_bad",
+        "code": null
+      },
+      "requestCount": 0
+    }
+  ],
+  "paywayHash": [
+    {
+      "apiKey": "key",
+      "fields": [
+        "a",
+        "b",
+        "c"
+      ],
+      "hash": "OSaiB8jEKwxBeSy9PhoaqvX3olcE9i38k5xJh9184GAAnFuxwkRzVbMhbxC1N+mvp7ZKTlORsNYxFy0Hk54Ieg=="
+    },
+    {
+      "apiKey": "api-key-for-vectors",
+      "fields": [
+        "20261115030405",
+        "ec000262",
+        "bq1"
+      ],
+      "hash": "hKA796Ywtzc+mMTh5F12RWh2sDKVOHRY5rqaLTiBRH7VxlUfBkYyQmrngAzW3ZGPIIbBT9zbPQ1dVkua9V9TGg=="
+    },
+    {
+      "apiKey": "k",
+      "fields": [],
+      "hash": "iTzL9dCzNfzab2JeSlkFWjZNdaklFYlCh1B4LBFoMKGvRV7+EJTBkB0Oj9W+tt9kxtX+HG8Jvm70f7OYcmDN2A=="
+    },
+    {
+      "apiKey": "ключ",
+      "fields": [
+        "ស្រះ",
+        "4.5"
+      ],
+      "hash": "h89smigMTeVh9e8+pX6L1aqLN0ham3FFB+gc7avUcRJh/Rm4/mFFba8onxDxCs6hDvquxLQZ1JmBSSdCtD8w8A=="
+    }
+  ],
+  "paywayReqTime": [
+    {
+      "iso": "2026-11-15T03:04:05.000Z",
+      "text": "20261115030405"
+    },
+    {
+      "iso": "2026-01-01T00:00:00.999Z",
+      "text": "20260101000000"
+    },
+    {
+      "iso": "1999-12-31T23:59:59.000Z",
+      "text": "19991231235959"
+    }
+  ],
+  "paywayRefundPem": [
+    {
+      "pasted": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "pem": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "rsa": true
+    },
+    {
+      "pasted": "-----BEGIN PUBLIC KEY----- MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI euIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl 6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST CQn78ibC9L4nlnGPnQIDAQAB -----END PUBLIC KEY----- ",
+      "pem": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "rsa": true
+    },
+    {
+      "pasted": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtIeuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEISTCQn78ibC9L4nlnGPnQIDAQAB",
+      "pem": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "rsa": true
+    },
+    {
+      "pasted": "-----BEGIN RSA PUBLIC KEY-----\nMIGJAoGBAMqBtz92F0AVfsZhP7UPoaOxa0h64iItGveEMfGW2pp5UscE8LQUSpaT\nELLLDe8X2QP8pQhkzP+3A3cOtY7kHP2BQ+XpoMoBfdh7/ljiryC59/ibxuLGD9y9\n8RZGgIU+afrcVLTlWE4+xIMySU2RH3AQhJMJCfvyJsL0vieWcY+dAgMBAAE=\n-----END RSA PUBLIC KEY-----\n",
+      "pem": "-----BEGIN RSA PUBLIC KEY-----\nMIGJAoGBAMqBtz92F0AVfsZhP7UPoaOxa0h64iItGveEMfGW2pp5UscE8LQUSpaT\nELLLDe8X2QP8pQhkzP+3A3cOtY7kHP2BQ+XpoMoBfdh7/ljiryC59/ibxuLGD9y9\n8RZGgIU+afrcVLTlWE4+xIMySU2RH3AQhJMJCfvyJsL0vieWcY+dAgMBAAE=\n-----END RSA PUBLIC KEY-----\n",
+      "rsa": true
+    },
+    {
+      "pasted": "-----BEGIN RSA PUBLIC KEY-----MIGJAoGBAMqBtz92F0AVfsZhP7UPoaOxa0h64iItGveEMfGW2pp5UscE8LQUSpaTELLLDe8X2QP8pQhkzP+3A3cOtY7kHP2BQ+XpoMoBfdh7/ljiryC59/ibxuLGD9y98RZGgIU+afrcVLTlWE4+xIMySU2RH3AQhJMJCfvyJsL0vieWcY+dAgMBAAE=-----END RSA PUBLIC KEY-----",
+      "pem": "-----BEGIN RSA PUBLIC KEY-----\nMIGJAoGBAMqBtz92F0AVfsZhP7UPoaOxa0h64iItGveEMfGW2pp5UscE8LQUSpaT\nELLLDe8X2QP8pQhkzP+3A3cOtY7kHP2BQ+XpoMoBfdh7/ljiryC59/ibxuLGD9y9\n8RZGgIU+afrcVLTlWE4+xIMySU2RH3AQhJMJCfvyJsL0vieWcY+dAgMBAAE=\n-----END RSA PUBLIC KEY-----\n",
+      "rsa": true
+    },
+    {
+      "pasted": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC7",
+      "pem": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC7\n-----END PUBLIC KEY-----\n",
+      "rsa": false
+    },
+    {
+      "pasted": "not base64!",
+      "pem": null,
+      "rsa": false
+    },
+    {
+      "pasted": "",
+      "pem": null,
+      "rsa": false
+    }
+  ],
+  "paywayTranId": [
+    {
+      "prefix": "bq",
+      "nowMs": 1763175845000,
+      "length": 20,
+      "start": "bqmhzpdh1k"
+    },
+    {
+      "prefix": "check",
+      "nowMs": 1763175845000,
+      "length": 20,
+      "start": "checkmhzpdh1k"
+    },
+    {
+      "prefix": "bq",
+      "nowMs": 0,
+      "length": 19,
+      "start": "bq0"
+    },
+    {
+      "prefix": "averyveryverylongprefix",
+      "nowMs": 1,
+      "length": 20,
+      "start": "averyveryverylongpre"
+    }
+  ],
+  "abaDeeplink": [
+    {
+      "value": "abamobilebank://ababank.com?type=payway&qrcode=x",
+      "result": "abamobilebank://ababank.com?type=payway&qrcode=x"
+    },
+    {
+      "value": "ABAMOBILEBANK://x",
+      "result": "ABAMOBILEBANK://x"
+    },
+    {
+      "value": "https://link.payway.com.kh/aba?id=1",
+      "result": "https://link.payway.com.kh/aba?id=1"
+    },
+    {
+      "value": "https://ababank.com/pay",
+      "result": "https://ababank.com/pay"
+    },
+    {
+      "value": "https://ababank.com",
+      "result": "https://ababank.com"
+    },
+    {
+      "value": "https://user@ababank.com:8443/x",
+      "result": "https://user@ababank.com:8443/x"
+    },
+    {
+      "value": "https://ababank.com:/x",
+      "result": "https://ababank.com:/x"
+    },
+    {
+      "value": "https://evil.example/aba",
+      "result": null
+    },
+    {
+      "value": "http://ababank.com/x",
+      "result": null
+    },
+    {
+      "value": " abamobilebank://x ",
+      "result": "abamobilebank://x"
+    },
+    {
+      "value": "\tabamobilebank://x\n",
+      "result": "abamobilebank://x"
+    },
+    {
+      "value": "https://ababank.com.evil.example/x",
+      "result": null
+    },
+    {
+      "value": "https://ababank.com./x",
+      "result": null
+    },
+    {
+      "value": "https://evil.example\\@ababank.com/x",
+      "result": null
+    },
+    {
+      "value": "https://ababank.com/a b",
+      "result": null
+    },
+    {
+      "value": "https://ababank.com/\tx",
+      "result": null
+    },
+    {
+      "value": "abamobilebank://xé",
+      "result": null
+    },
+    {
+      "value": "https://ababank.com%2eevil.example/x",
+      "result": null
+    },
+    {
+      "value": "https://a@b@ababank.com/x",
+      "result": null
+    },
+    {
+      "value": "not a url",
+      "result": null
+    },
+    {
+      "value": "",
+      "result": null
+    },
+    {
+      "value": "https://ababank.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "result": null
+    },
+    {
+      "value": 42,
+      "result": null
+    },
+    {
+      "value": null,
+      "result": null
+    },
+    {
+      "value": true,
+      "result": null
+    }
+  ],
+  "paywayCheckoutUrl": [
+    {
+      "value": "https://checkout-uat.payway.com.kh/eyJ",
+      "result": "https://checkout-uat.payway.com.kh/eyJ"
+    },
+    {
+      "value": "https://checkout.payway.com.kh/eyJ",
+      "result": "https://checkout.payway.com.kh/eyJ"
+    },
+    {
+      "value": " https://payway.com.kh/x ",
+      "result": "https://payway.com.kh/x"
+    },
+    {
+      "value": "https://checkout.payway.com.kh",
+      "result": "https://checkout.payway.com.kh"
+    },
+    {
+      "value": "https://checkout.payway.com.kh?x=1",
+      "result": "https://checkout.payway.com.kh?x=1"
+    },
+    {
+      "value": "https://CHECKOUT.PAYWAY.COM.KH/x",
+      "result": "https://CHECKOUT.PAYWAY.COM.KH/x"
+    },
+    {
+      "value": "http://checkout.payway.com.kh/eyJ",
+      "result": null
+    },
+    {
+      "value": "https://checkout.payway.com.kh.evil.example/eyJ",
+      "result": null
+    },
+    {
+      "value": "https://evilpayway.com.kh/eyJ",
+      "result": null
+    },
+    {
+      "value": "https://user@checkout.payway.com.kh/eyJ",
+      "result": null
+    },
+    {
+      "value": "https://checkout.payway.com.kh:8443/eyJ",
+      "result": null
+    },
+    {
+      "value": "https://checkout.payway.com.kh:443/eyJ",
+      "result": null
+    },
+    {
+      "value": "https://checkout.payway.com.kh/e yJ",
+      "result": null
+    },
+    {
+      "value": "https://checkout.payway.com.kh/\teyJ",
+      "result": null
+    },
+    {
+      "value": "https://evil.example\\.payway.com.kh/eyJ",
+      "result": null
+    },
+    {
+      "value": "https://checkout.payway.com.kh/é",
+      "result": null
+    },
+    {
+      "value": "https://ababank.com/pay",
+      "result": null
+    },
+    {
+      "value": "abamobilebank://ababank.com?type=payway",
+      "result": null
+    },
+    {
+      "value": "javascript:alert(1)",
+      "result": null
+    },
+    {
+      "value": "",
+      "result": null
+    },
+    {
+      "value": "https://checkout.payway.com.kh/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "result": null
+    },
+    {
+      "value": 42,
+      "result": null
+    },
+    {
+      "value": null,
+      "result": null
+    }
+  ],
+  "paywayTakes": [
+    {
+      "currency": "KHR",
+      "ok": true
+    },
+    {
+      "currency": "USD",
+      "ok": true
+    },
+    {
+      "currency": "THB",
+      "ok": false
+    },
+    {
+      "currency": "usd",
+      "ok": false
+    }
+  ],
+  "constants": {
+    "PAYWAY_URL": "https://checkout.payway.com.kh",
+    "PAYWAY_SANDBOX_URL": "https://checkout-sandbox.payway.com.kh",
+    "PAYWAY_CURRENCIES": [
+      "KHR",
+      "USD"
+    ],
+    "PAYWAY_PATHS": {
+      "generateQr": "/api/payment-gateway/v1/payments/generate-qr",
+      "checkTransaction": "/api/payment-gateway/v1/payments/check-transaction-2",
+      "refund": "/api/merchant-portal/merchant-access/online-transaction/refund"
+    },
+    "PAYWAY_REFUND_WORDS": {
+      "PTL02": "PayWay refused the API key (invalid hash).",
+      "PTL36": "PayWay does not know this transaction.",
+      "PTL37": "The refund is more than the payment.",
+      "PTL57": "PayWay could not refund it.",
+      "PTL58": "PayWay could not refund it.",
+      "PTL62": "PayWay did not take the refund key for this merchant.",
+      "PTL63": "Refunds are not set up for this PayWay merchant. Ask ABA.",
+      "PTL169": "The shop’s ABA settlement account is closed.",
+      "PTL181": "There is not enough money in the shop’s PayWay account to refund it.",
+      "PTL186": "PayWay did not take the amount.",
+      "PTL187": "The amount is under PayWay’s smallest refund."
+    },
+    "PAYWAY_REFUND_RETRY": [
+      "PTL168",
+      "11",
+      "429"
+    ]
+  }
+}
