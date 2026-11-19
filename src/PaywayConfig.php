@@ -21,6 +21,7 @@ final class PaywayConfig
      * @param (\Closure(): \DateTimeInterface)|null      $now        The clock: `req_time` and a QR's expiry read it. The system's unless given.
      * @param (\Closure(string): int)|null               $decimals   Minor units in a major unit, per money. Riel 0, dollars 2, anything else 2 unless given.
      * @param (\Closure(string, string): void)|null      $log        Told what happened (`info`, `warn` or `error`, then the words), without a secret in it.
+     * @param string|null                                $payoutKey  ABA's RSA public key for payouts (the beneficiary calls and `payout`), as a PEM or pasted in one line. Only those need it.
      */
     public function __construct(
         public readonly string $merchantId,
@@ -32,12 +33,13 @@ final class PaywayConfig
         public readonly ?\Closure $now = null,
         public readonly ?\Closure $decimals = null,
         public readonly ?\Closure $log = null,
+        public readonly ?string $payoutKey = null,
     ) {
     }
 
     /**
      * The same from an array with these keys: `merchantId`, `apiKey`, and optionally `refundKey`,
-     * `sandbox`, `baseUrl`, `timeoutMs`, `now`, `decimals`, `log`.
+     * `sandbox`, `baseUrl`, `timeoutMs`, `now`, `decimals`, `log`, `payoutKey`.
      *
      * @param array<string, mixed> $config
      */
@@ -54,6 +56,7 @@ final class PaywayConfig
             now: $closure('now'),
             decimals: $closure('decimals'),
             log: $closure('log'),
+            payoutKey: isset($config['payoutKey']) ? (string) $config['payoutKey'] : null,
         );
     }
 

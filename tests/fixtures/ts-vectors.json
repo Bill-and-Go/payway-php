@@ -7,6 +7,7 @@
     "sandbox": true
   },
   "refundKey": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
+  "payoutKey": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKgbc/dhdAFX7GYT+1D6GjsWtI\neuIiLRr3hDHxltqaeVLHBPC0FEqWkxCyyw3vF9kD/KUIZMz/twN3DrWO5Bz9gUPl\n6aDKAX3Ye/5Y4q8guff4m8bixg/cvfEWRoCFPmn63FS05VhOPsSDMklNkR9wEIST\nCQn78ibC9L4nlnGPnQIDAQAB\n-----END PUBLIC KEY-----\n",
   "generateQr": [
     {
       "name": "dollars",
@@ -765,6 +766,185 @@
       "error": "PaywayInput",
       "message": "A QR is asked as 'string' or 'image', not 'gif'",
       "problem": "format",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "split two ways",
+      "params": {
+        "amount": 344,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqsplit1",
+        "payout": [
+          {
+            "payee": "201030101",
+            "amount": 172
+          },
+          {
+            "payee": "012538302",
+            "amount": 172
+          }
+        ]
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\",\"message\":\"Success\"},\"qrString\":\"00020101021229\"}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "bqsplit1",
+        "qr": "00020101021229",
+        "expiresAt": 1794712145000
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqsplit1",
+            "amount": 3.44,
+            "currency": "USD",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "payout": "W3siYWNjb3VudCI6IjIwMTAzMDEwMSIsImFtb3VudCI6MS43Mn0seyJhY2NvdW50IjoiMDEyNTM4MzAyIiwiYW1vdW50IjoxLjcyfV0=",
+            "hash": "oVTZ4mX+oK2Du5EqMpFiJzT/aavqRUSxy9w5mJibvW2cr5HAFHh95GTzfVFvWNKSM5nT8EUv3ekD8hMnXFQ5bg=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "split riel",
+      "params": {
+        "amount": 20900,
+        "currency": "KHR",
+        "lifetimeMin": 5,
+        "tranId": "bqsplit2",
+        "payout": [
+          {
+            "payee": "200030000",
+            "amount": 10000
+          },
+          {
+            "payee": "012538302",
+            "amount": 10900
+          }
+        ]
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"0\",\"message\":\"Success\"},\"qrString\":\"00020101021229\"}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "bqsplit2",
+        "qr": "00020101021229",
+        "expiresAt": 1794712145000
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/generate-qr",
+          "body": {
+            "req_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "tran_id": "bqsplit2",
+            "amount": 20900,
+            "currency": "KHR",
+            "payment_option": "abapay_khqr",
+            "purchase_type": "purchase",
+            "lifetime": 5,
+            "qr_image_template": "template3_color",
+            "payout": "W3siYWNjb3VudCI6IjIwMDAzMDAwMCIsImFtb3VudCI6MTAwMDB9LHsiYWNjb3VudCI6IjAxMjUzODMwMiIsImFtb3VudCI6MTA5MDB9XQ==",
+            "hash": "fVwvuEsUXyToCu2XQQ6TOOP03lCU4CCWBwM76H1YWPwTRCLMaP11fJwVksg1nj+KBSrrPpNbBOvB5yjB7Txy7w=="
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "split not adding up",
+      "params": {
+        "amount": 350,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqsplit3",
+        "payout": [
+          {
+            "payee": "201030101",
+            "amount": 172
+          }
+        ]
+      },
+      "answers": [],
+      "extra": {},
+      "error": "PaywayInput",
+      "message": "The split adds up to 172, not the QR's amount 350",
+      "problem": "amount",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "split too long for PayWay",
+      "params": {
+        "amount": 860,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqsplit4",
+        "payout": [
+          {
+            "payee": "012538302",
+            "amount": 172
+          },
+          {
+            "payee": "012538302",
+            "amount": 172
+          },
+          {
+            "payee": "012538302",
+            "amount": 172
+          },
+          {
+            "payee": "012538302",
+            "amount": 172
+          },
+          {
+            "payee": "012538302",
+            "amount": 172
+          }
+        ]
+      },
+      "answers": [],
+      "extra": {},
+      "error": "PaywayInput",
+      "message": "The split is too long for PayWay: 255 characters once base64",
+      "problem": "beneficiaries",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "split empty",
+      "params": {
+        "amount": 100,
+        "currency": "USD",
+        "lifetimeMin": 5,
+        "tranId": "bqsplit5",
+        "payout": []
+      },
+      "answers": [],
+      "extra": {},
+      "error": "PaywayInput",
+      "message": "A payout needs at least one beneficiary",
+      "problem": "beneficiaries",
       "requests": [],
       "logs": []
     }
@@ -1849,6 +2029,998 @@
       "requestCount": 0
     }
   ],
+  "payout": [
+    {
+      "name": "two accounts, dollars",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "200030000",
+            "amount": 172
+          },
+          {
+            "payee": "012538302",
+            "amount": 172
+          }
+        ],
+        "currency": "USD",
+        "tranId": "po1"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"transaction_id\":\"172595840773178\",\"transaction_date\":\"2024-09-10T15:53:27.2157019+07:00\",\"external_reference\":\"100FT30147412155\",\"apv\":\"328097\",\"transaction_amount\":3.44,\"transaction_currency\":\"USD\",\"beneficiaries\":[{\"payout_id\":\"172595842687056\",\"name\":\"\",\"mid_acccount\":\"200030000\",\"amount\":1.72,\"currency\":\"USD\"},{\"payout_id\":\"172595842679750\",\"name\":\"Kiri\",\"mid_account\":\"012538302\",\"amount\":1.72,\"currency\":\"USD\"}],\"status\":{\"code\":\"0\",\"message\":\"Success!\",\"tran_id\":\"po1\",\"trace_id\":\"e728bf3e\"}}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "po1",
+        "transactionId": "172595840773178",
+        "externalReference": "100FT30147412155",
+        "approval": "328097",
+        "transactionDate": "2024-09-10T15:53:27.2157019+07:00",
+        "amount": 344,
+        "currency": "USD",
+        "beneficiaries": [
+          {
+            "payoutId": "172595842687056",
+            "payee": "200030000",
+            "name": "",
+            "amount": 172,
+            "currency": "USD"
+          },
+          {
+            "payoutId": "172595842679750",
+            "payee": "012538302",
+            "name": "Kiri",
+            "amount": 172,
+            "currency": "USD"
+          }
+        ],
+        "traceId": "e728bf3e"
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v2/direct-payment/merchant/payout",
+          "body": {
+            "merchant_id": "ec000262",
+            "tran_id": "po1",
+            "beneficiaries": {
+              "encrypted": 128
+            },
+            "amount": 3.44,
+            "currency": "USD",
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "riel, one account",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "200030000",
+            "amount": 20900
+          }
+        ],
+        "currency": "KHR",
+        "tranId": "po2"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"transaction_amount\":20900,\"transaction_currency\":\"KHR\",\"beneficiaries\":[{\"payout_id\":\"1\",\"mid_acccount\":\"200030000\",\"amount\":20900,\"currency\":\"KHR\"}],\"status\":{\"code\":\"00\"}}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "po2",
+        "transactionId": null,
+        "externalReference": null,
+        "approval": null,
+        "transactionDate": null,
+        "amount": 20900,
+        "currency": "KHR",
+        "beneficiaries": [
+          {
+            "payoutId": "1",
+            "payee": "200030000",
+            "name": null,
+            "amount": 20900,
+            "currency": "KHR"
+          }
+        ],
+        "traceId": null
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v2/direct-payment/merchant/payout",
+          "body": {
+            "merchant_id": "ec000262",
+            "tran_id": "po2",
+            "beneficiaries": {
+              "encrypted": 128
+            },
+            "amount": 20900,
+            "currency": "KHR",
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "MID and account mixed",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "318111358120004",
+            "amount": 100
+          },
+          {
+            "payee": "200030000",
+            "amount": 200
+          }
+        ],
+        "currency": "USD",
+        "tranId": "po3"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"transaction_id\":\"172595840773178\",\"transaction_date\":\"2024-09-10T15:53:27.2157019+07:00\",\"external_reference\":\"100FT30147412155\",\"apv\":\"328097\",\"transaction_amount\":3.44,\"transaction_currency\":\"USD\",\"beneficiaries\":[{\"payout_id\":\"172595842687056\",\"name\":\"\",\"mid_acccount\":\"200030000\",\"amount\":1.72,\"currency\":\"USD\"},{\"payout_id\":\"172595842679750\",\"name\":\"Kiri\",\"mid_account\":\"012538302\",\"amount\":1.72,\"currency\":\"USD\"}],\"status\":{\"code\":\"0\"}}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "tranId": "po3",
+        "transactionId": "172595840773178",
+        "externalReference": "100FT30147412155",
+        "approval": "328097",
+        "transactionDate": "2024-09-10T15:53:27.2157019+07:00",
+        "amount": 344,
+        "currency": "USD",
+        "beneficiaries": [
+          {
+            "payoutId": "172595842687056",
+            "payee": "200030000",
+            "name": "",
+            "amount": 172,
+            "currency": "USD"
+          },
+          {
+            "payoutId": "172595842679750",
+            "payee": "012538302",
+            "name": "Kiri",
+            "amount": 172,
+            "currency": "USD"
+          }
+        ],
+        "traceId": null
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v2/direct-payment/merchant/payout",
+          "body": {
+            "merchant_id": "ec000262",
+            "tran_id": "po3",
+            "beneficiaries": {
+              "encrypted": 128
+            },
+            "amount": 3,
+            "currency": "USD",
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refused duplicate",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "200030000",
+            "amount": 172
+          },
+          {
+            "payee": "012538302",
+            "amount": 172
+          }
+        ],
+        "currency": "USD",
+        "tranId": "po1"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"83\",\"message\":\"Transaction is duplicated.\",\"tran_id\":\"po1\"}}"
+        }
+      ],
+      "extra": {},
+      "error": "PaywayRefused",
+      "message": "PayWay did not pay out (code 83): Transaction is duplicated.",
+      "paywayCode": "83",
+      "paywayMessage": "Transaction is duplicated.",
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v2/direct-payment/merchant/payout",
+          "body": {
+            "merchant_id": "ec000262",
+            "tran_id": "po1",
+            "beneficiaries": {
+              "encrypted": 128
+            },
+            "amount": 3.44,
+            "currency": "USD",
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refused total",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "200030000",
+            "amount": 172
+          },
+          {
+            "payee": "012538302",
+            "amount": 172
+          }
+        ],
+        "currency": "USD",
+        "tranId": "po4"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"92\",\"message\":\"The total payout amount does not match the total transaction amount.\"}}"
+        }
+      ],
+      "extra": {},
+      "error": "PaywayRefused",
+      "message": "PayWay did not pay out (code 92): The total payout amount does not match the total transaction amount.",
+      "paywayCode": "92",
+      "paywayMessage": "The total payout amount does not match the total transaction amount.",
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v2/direct-payment/merchant/payout",
+          "body": {
+            "merchant_id": "ec000262",
+            "tran_id": "po4",
+            "beneficiaries": {
+              "encrypted": 128
+            },
+            "amount": 3.44,
+            "currency": "USD",
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "refused with no words",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "200030000",
+            "amount": 172
+          },
+          {
+            "payee": "012538302",
+            "amount": 172
+          }
+        ],
+        "currency": "USD",
+        "tranId": "po5"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"93\"}}"
+        }
+      ],
+      "extra": {},
+      "error": "PaywayRefused",
+      "message": "PayWay did not pay out (code 93)",
+      "paywayCode": "93",
+      "paywayMessage": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v2/direct-payment/merchant/payout",
+          "body": {
+            "merchant_id": "ec000262",
+            "tran_id": "po5",
+            "beneficiaries": {
+              "encrypted": 128
+            },
+            "amount": 3.44,
+            "currency": "USD",
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "no answer",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "200030000",
+            "amount": 172
+          },
+          {
+            "payee": "012538302",
+            "amount": 172
+          }
+        ],
+        "currency": "USD",
+        "tranId": "po6"
+      },
+      "answers": [
+        null
+      ],
+      "extra": {},
+      "error": "PaywayUnreachable",
+      "message": "PayWay did not answer payout",
+      "status": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v2/direct-payment/merchant/payout",
+          "body": {
+            "merchant_id": "ec000262",
+            "tran_id": "po6",
+            "beneficiaries": {
+              "encrypted": 128
+            },
+            "amount": 3.44,
+            "currency": "USD",
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": [
+        [
+          "warn",
+          "PayWay /api/payment-gateway/v2/direct-payment/merchant/payout did not answer: offline"
+        ]
+      ]
+    },
+    {
+      "name": "not JSON",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "200030000",
+            "amount": 172
+          },
+          {
+            "payee": "012538302",
+            "amount": 172
+          }
+        ],
+        "currency": "USD",
+        "tranId": "po7"
+      },
+      "answers": [
+        {
+          "status": 502,
+          "body": "<html>"
+        }
+      ],
+      "extra": {},
+      "error": "PaywayUnreachable",
+      "message": "PayWay did not answer payout",
+      "status": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v2/direct-payment/merchant/payout",
+          "body": {
+            "merchant_id": "ec000262",
+            "tran_id": "po7",
+            "beneficiaries": {
+              "encrypted": 128
+            },
+            "amount": 3.44,
+            "currency": "USD",
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "no payout key",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "200030000",
+            "amount": 172
+          },
+          {
+            "payee": "012538302",
+            "amount": 172
+          }
+        ],
+        "currency": "USD",
+        "tranId": "po8"
+      },
+      "extra": {
+        "payoutKey": null
+      },
+      "answers": [],
+      "error": "PaywayConfig",
+      "message": "PayWay payouts need ABA's payout key (payoutKey), as an RSA public key",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "not a payout money",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "200030000",
+            "amount": 172
+          },
+          {
+            "payee": "012538302",
+            "amount": 172
+          }
+        ],
+        "currency": "THB",
+        "tranId": "po9"
+      },
+      "answers": [],
+      "extra": {},
+      "error": "PaywayInput",
+      "message": "A payout is in riel or US dollars, not THB",
+      "problem": "currency",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "no beneficiaries",
+      "params": {
+        "beneficiaries": [],
+        "currency": "USD",
+        "tranId": "po10"
+      },
+      "answers": [],
+      "extra": {},
+      "error": "PaywayInput",
+      "message": "A payout needs at least one beneficiary",
+      "problem": "beneficiaries",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "eleven beneficiaries",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "200030000",
+            "amount": 1
+          },
+          {
+            "payee": "200030000",
+            "amount": 1
+          },
+          {
+            "payee": "200030000",
+            "amount": 1
+          },
+          {
+            "payee": "200030000",
+            "amount": 1
+          },
+          {
+            "payee": "200030000",
+            "amount": 1
+          },
+          {
+            "payee": "200030000",
+            "amount": 1
+          },
+          {
+            "payee": "200030000",
+            "amount": 1
+          },
+          {
+            "payee": "200030000",
+            "amount": 1
+          },
+          {
+            "payee": "200030000",
+            "amount": 1
+          },
+          {
+            "payee": "200030000",
+            "amount": 1
+          },
+          {
+            "payee": "200030000",
+            "amount": 1
+          }
+        ],
+        "currency": "USD",
+        "tranId": "po11"
+      },
+      "answers": [],
+      "extra": {},
+      "error": "PaywayInput",
+      "message": "A payout takes at most 10 beneficiaries, not 11",
+      "problem": "beneficiaries",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "zero amount",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "200030000",
+            "amount": 0
+          }
+        ],
+        "currency": "USD",
+        "tranId": "po12"
+      },
+      "answers": [],
+      "extra": {},
+      "error": "PaywayInput",
+      "message": "A beneficiary's amount is a whole number of minor units above zero",
+      "problem": "amount",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "fraction of a minor unit",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "200030000",
+            "amount": 1.5
+          }
+        ],
+        "currency": "USD",
+        "tranId": "po13"
+      },
+      "answers": [],
+      "extra": {},
+      "error": "PaywayInput",
+      "message": "A beneficiary's amount is a whole number of minor units above zero",
+      "problem": "amount",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "riel under the minimum",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "200030000",
+            "amount": 50
+          }
+        ],
+        "currency": "KHR",
+        "tranId": "po14"
+      },
+      "answers": [],
+      "extra": {},
+      "error": "PaywayInput",
+      "message": "A payout is at least 100 KHR, not 50 KHR",
+      "problem": "amount",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "payee not digits",
+      "params": {
+        "beneficiaries": [
+          {
+            "payee": "shop@aba",
+            "amount": 100
+          }
+        ],
+        "currency": "USD",
+        "tranId": "po15"
+      },
+      "answers": [],
+      "extra": {},
+      "error": "PaywayInput",
+      "message": "A beneficiary is an ABA account or merchant ID, digits only, not 'shop@aba'",
+      "problem": "payee",
+      "requests": [],
+      "logs": []
+    }
+  ],
+  "beneficiary": [
+    {
+      "name": "account added",
+      "call": "addPayoutBeneficiary",
+      "args": [
+        "200030000"
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"data\":{\"name\":\"Kiri\",\"payee\":\"200030000\",\"currency\":\"USD\",\"type\":\"ABA Account\",\"status\":1,\"created_at\":\"2026-11-15 10:04:05\"},\"status\":{\"code\":\"00\"}}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "payee": "200030000",
+        "name": "Kiri",
+        "currency": "USD",
+        "type": "ABA Account",
+        "status": "active",
+        "createdAt": "2026-11-15 10:04:05",
+        "data": {
+          "name": "Kiri",
+          "payee": "200030000",
+          "currency": "USD",
+          "type": "ABA Account",
+          "status": 1,
+          "created_at": "2026-11-15 10:04:05"
+        }
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/merchant-portal/merchant-access/whitelist-account/add-whitelist-payout",
+          "body": {
+            "request_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "merchant_auth": {
+              "encrypted": 128
+            },
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "merchant added",
+      "call": "addPayoutBeneficiary",
+      "args": [
+        "318111358120004"
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"data\":{\"name\":\"Lotus\",\"payee\":\"318111358120004\",\"currency\":\"KHR\",\"type\":\"Merchant\",\"status\":1},\"status\":{\"code\":\"00\"}}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "payee": "318111358120004",
+        "name": "Lotus",
+        "currency": "KHR",
+        "type": "Merchant",
+        "status": "active",
+        "createdAt": null,
+        "data": {
+          "name": "Lotus",
+          "payee": "318111358120004",
+          "currency": "KHR",
+          "type": "Merchant",
+          "status": 1
+        }
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/merchant-portal/merchant-access/whitelist-account/add-whitelist-payout",
+          "body": {
+            "request_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "merchant_auth": {
+              "encrypted": 128
+            },
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "already there",
+      "call": "addPayoutBeneficiary",
+      "args": [
+        "200030000"
+      ],
+      "answers": [
+        {
+          "status": 400,
+          "body": "{\"status\":{\"code\":\"PTL148\",\"message\":\"Payee already exist\"}}"
+        }
+      ],
+      "extra": {},
+      "error": "PaywayRefused",
+      "message": "PayWay did not add the beneficiary (code PTL148): Payee already exist",
+      "paywayCode": "PTL148",
+      "paywayMessage": "Payee already exist",
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/merchant-portal/merchant-access/whitelist-account/add-whitelist-payout",
+          "body": {
+            "request_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "merchant_auth": {
+              "encrypted": 128
+            },
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "account not found",
+      "call": "addPayoutBeneficiary",
+      "args": [
+        "200030000"
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"status\":{\"code\":\"PTL134\"}}"
+        }
+      ],
+      "extra": {},
+      "error": "PaywayRefused",
+      "message": "PayWay did not add the beneficiary (code PTL134)",
+      "paywayCode": "PTL134",
+      "paywayMessage": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/merchant-portal/merchant-access/whitelist-account/add-whitelist-payout",
+          "body": {
+            "request_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "merchant_auth": {
+              "encrypted": 128
+            },
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "add: payee not digits",
+      "call": "addPayoutBeneficiary",
+      "args": [
+        "shop@aba"
+      ],
+      "answers": [],
+      "extra": {},
+      "error": "PaywayInput",
+      "message": "A beneficiary is an ABA account or merchant ID, digits only, not 'shop@aba'",
+      "problem": "payee",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "add: no payout key",
+      "call": "addPayoutBeneficiary",
+      "args": [
+        "200030000"
+      ],
+      "extra": {
+        "payoutKey": null
+      },
+      "answers": [],
+      "error": "PaywayConfig",
+      "message": "PayWay payouts need ABA's payout key (payoutKey), as an RSA public key",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "add: no answer",
+      "call": "addPayoutBeneficiary",
+      "args": [
+        "200030000"
+      ],
+      "answers": [
+        null
+      ],
+      "extra": {},
+      "error": "PaywayUnreachable",
+      "message": "PayWay did not answer add-whitelist-payout",
+      "status": null,
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/merchant-portal/merchant-access/whitelist-account/add-whitelist-payout",
+          "body": {
+            "request_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "merchant_auth": {
+              "encrypted": 128
+            },
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": [
+        [
+          "warn",
+          "PayWay /api/merchant-portal/merchant-access/whitelist-account/add-whitelist-payout did not answer: offline"
+        ]
+      ]
+    },
+    {
+      "name": "switched off",
+      "call": "setPayoutBeneficiaryStatus",
+      "args": [
+        "200030000",
+        "inactive"
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"data\":{\"payee\":\"200030000\",\"status\":0,\"type\":\"ABA Account\"},\"status\":{\"code\":\"00\"}}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "payee": "200030000",
+        "name": null,
+        "currency": null,
+        "type": "ABA Account",
+        "status": "inactive",
+        "createdAt": null,
+        "data": {
+          "payee": "200030000",
+          "status": 0,
+          "type": "ABA Account"
+        }
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/merchant-portal/merchant-access/whitelist-account/update-whitelist-status",
+          "body": {
+            "request_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "merchant_auth": {
+              "encrypted": 128
+            },
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "switched on",
+      "call": "setPayoutBeneficiaryStatus",
+      "args": [
+        "200030000",
+        "active"
+      ],
+      "answers": [
+        {
+          "status": 200,
+          "body": "{\"data\":{\"payee\":\"200030000\",\"status\":1,\"type\":\"ABA Account\"},\"status\":{\"code\":\"00\"}}"
+        }
+      ],
+      "extra": {},
+      "result": {
+        "payee": "200030000",
+        "name": null,
+        "currency": null,
+        "type": "ABA Account",
+        "status": "active",
+        "createdAt": null,
+        "data": {
+          "payee": "200030000",
+          "status": 1,
+          "type": "ABA Account"
+        }
+      },
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/merchant-portal/merchant-access/whitelist-account/update-whitelist-status",
+          "body": {
+            "request_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "merchant_auth": {
+              "encrypted": 128
+            },
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "switch: not a status",
+      "call": "setPayoutBeneficiaryStatus",
+      "args": [
+        "200030000",
+        "paused"
+      ],
+      "answers": [],
+      "extra": {},
+      "error": "PaywayInput",
+      "message": "A beneficiary is 'active' or 'inactive', not 'paused'",
+      "problem": "status",
+      "requests": [],
+      "logs": []
+    },
+    {
+      "name": "switch: not on the list",
+      "call": "setPayoutBeneficiaryStatus",
+      "args": [
+        "200030000",
+        "active"
+      ],
+      "answers": [
+        {
+          "status": 400,
+          "body": "{\"status\":{\"code\":\"PTL149\",\"message\":\"Invalid whitelist account\"}}"
+        }
+      ],
+      "extra": {},
+      "error": "PaywayRefused",
+      "message": "PayWay did not change the beneficiary's status (code PTL149): Invalid whitelist account",
+      "paywayCode": "PTL149",
+      "paywayMessage": "Invalid whitelist account",
+      "requests": [
+        {
+          "url": "https://checkout-sandbox.payway.com.kh/api/merchant-portal/merchant-access/whitelist-account/update-whitelist-status",
+          "body": {
+            "request_time": "20261115030405",
+            "merchant_id": "ec000262",
+            "merchant_auth": {
+              "encrypted": 128
+            },
+            "hash": "<hash>"
+          },
+          "authorization": null
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "switch: no payout key",
+      "call": "setPayoutBeneficiaryStatus",
+      "args": [
+        "200030000",
+        "active"
+      ],
+      "extra": {
+        "payoutKey": null
+      },
+      "answers": [],
+      "error": "PaywayConfig",
+      "message": "PayWay payouts need ABA's payout key (payoutKey), as an RSA public key",
+      "requests": [],
+      "logs": []
+    }
+  ],
   "paywayHash": [
     {
       "apiKey": "key",
@@ -2188,7 +3360,10 @@
     "PAYWAY_PATHS": {
       "generateQr": "/api/payment-gateway/v1/payments/generate-qr",
       "checkTransaction": "/api/payment-gateway/v1/payments/check-transaction-2",
-      "refund": "/api/merchant-portal/merchant-access/online-transaction/refund"
+      "refund": "/api/merchant-portal/merchant-access/online-transaction/refund",
+      "addPayoutBeneficiary": "/api/merchant-portal/merchant-access/whitelist-account/add-whitelist-payout",
+      "setPayoutBeneficiaryStatus": "/api/merchant-portal/merchant-access/whitelist-account/update-whitelist-status",
+      "payout": "/api/payment-gateway/v2/direct-payment/merchant/payout"
     },
     "PAYWAY_REFUND_WORDS": {
       "PTL02": "PayWay refused the API key (invalid hash).",
@@ -2207,6 +3382,11 @@
       "PTL168",
       "11",
       "429"
-    ]
+    ],
+    "PAYWAY_PAYOUT_MINIMUM": {
+      "KHR": 100,
+      "USD": 0.01
+    },
+    "PAYWAY_PAYOUT_MAX_BENEFICIARIES": 10
   }
 }

@@ -40,7 +40,7 @@ final class PaywayTest extends TestCase
     {
         $clock = static fn (): \DateTimeImmutable => new \DateTimeImmutable('2026-11-15 06:48:07', new \DateTimeZone('UTC'));
         $log = fn (string $level, string $message) => $this->logged[] = [$level, $message];
-        return new PaywayClient($config + ['merchantId' => 'ec000262', 'apiKey' => self::$apiKey, 'refundKey' => self::$pem, 'sandbox' => true, 'now' => $clock, 'log' => $log], $http);
+        return new PaywayClient($config + ['merchantId' => 'ec000262', 'apiKey' => self::$apiKey, 'refundKey' => self::$pem, 'payoutKey' => self::$pem, 'sandbox' => true, 'now' => $clock, 'log' => $log], $http);
     }
 
     /** `merchant_auth` read back: PKCS#1 v1.5 pieces of the key's size, joined, base64. */
@@ -389,6 +389,104 @@ final class PaywayTest extends TestCase
         ] as $bad) {
             self::assertNull(PaywayClient::checkoutUrl($bad), (string) json_encode($bad));
         }
+    }
+
+    // --- payouts ---
+
+    public function testWhitelistsABeneficiaryWithItsDetailsEncryptedWithThePayoutKey(): void
+    {
+        $http = FakeHttp::answering(['data' => ['name' => 'Kiri', 'payee' => '200030000', 'currency' => 'USD', 'type' => 'ABA Account', 'status' => 1, 'created_at' => '2026-11-15 10:04:05'], 'status' => ['code' => '00']]);
+        $b = $this->client($http)->addPayoutBeneficiary('200030000');
+        self::assertSame('active', $b->status);
+        self::assertSame('ABA Account', $b->type);
+        $call = $http->last();
+        self::assertMatchesRegularExpression('#/whitelist-account/add-whitelist-payout$#', $call['url']);
+        self::assertSame(['request_time', 'merchant_id', 'merchant_auth', 'hash'], array_keys($call['body']));
+        self::assertSame(['mc_id' => 'ec000262', 'payee' => '200030000'], self::readAuth($call['body']['merchant_auth']));
+        self::assertSame(base64_encode(hash_hmac('sha512', $call['body']['request_time'] . $call['body']['merchant_auth'], self::$apiKey, true)), $call['body']['hash']);
+    }
+
+    public function testSwitchesABeneficiaryOffWithStatusZeroInsideMerchantAuth(): void
+    {
+        $http = FakeHttp::answering(['data' => ['payee' => '200030000', 'status' => 0], 'status' => ['code' => '00']]);
+        self::assertSame('inactive', $this->client($http)->setPayoutBeneficiaryStatus('200030000', 'inactive')->status);
+        self::assertSame(['mc_id' => 'ec000262', 'payee' => '200030000', 'status' => 0], self::readAuth($http->last()['body']['merchant_auth']));
+    }
+
+    public function testPaysOutToBeneficiariesEncryptedWithTheDocumentedHash(): void
+    {
+        $http = FakeHttp::answering([
+            'transaction_id' => '1725', 'transaction_amount' => 3.44, 'transaction_currency' => 'USD', 'apv' => '328097',
+            'beneficiaries' => [['payout_id' => '9', 'name' => '', 'mid_acccount' => '200030000', 'amount' => 1.72, 'currency' => 'USD']],
+            'status' => ['code' => '0', 'message' => 'Success!', 'trace_id' => 'e728'],
+        ]);
+        $out = $this->client($http)->payout([['payee' => '200030000', 'amount' => 172], ['payee' => '012538302', 'amount' => 172]], 'USD', 'po1');
+        self::assertSame(344, $out->amount);
+        self::assertSame(172, $out->beneficiaries[0]->amount);
+        self::assertSame('200030000', $out->beneficiaries[0]->payee);
+        $call = $http->last();
+        self::assertMatchesRegularExpression('#/direct-payment/merchant/payout$#', $call['url']);
+        self::assertSame(['merchant_id', 'tran_id', 'beneficiaries', 'amount', 'currency', 'hash'], array_keys($call['body']));
+        self::assertSame([['account' => '200030000', 'amount' => 1.72], ['account' => '012538302', 'amount' => 1.72]], self::readAuth($call['body']['beneficiaries']));
+        $hash = hash_hmac('sha512', implode('', ['ec000262', 'po1', $call['body']['beneficiaries'], '3.44', '', 'USD']), self::$apiKey);
+        self::assertSame($hash, $call['body']['hash']);
+    }
+
+    public function testRefusesAPayoutBeforeSendingWhenItBreaksAPayWayRule(): void
+    {
+        $http = FakeHttp::answering([]);
+        $client = $this->client($http);
+        $cases = [
+            [[['payee' => '200030000', 'amount' => 50]], 'KHR', 'amount'],
+            [[['payee' => '200030000', 'amount' => 0]], 'USD', 'amount'],
+            [[['payee' => 'shop@aba', 'amount' => 100]], 'USD', 'payee'],
+            [[], 'USD', 'beneficiaries'],
+            [[['payee' => '200030000', 'amount' => 100]], 'THB', 'currency'],
+        ];
+        foreach ($cases as [$beneficiaries, $currency, $problem]) {
+            try {
+                $client->payout($beneficiaries, $currency);
+                self::fail("A payout went out for {$problem}");
+            } catch (PaywayInputException $e) {
+                self::assertSame($problem, $e->problem);
+            }
+        }
+        self::assertSame([], $http->calls);
+    }
+
+    public function testAPayoutWithNoPayoutKeyIsAConfigErrorAndSendsNothing(): void
+    {
+        $http = FakeHttp::answering(['status' => ['code' => '00']]);
+        $client = new PaywayClient(['merchantId' => 'ec000262', 'apiKey' => self::$apiKey, 'sandbox' => true], $http);
+        try {
+            $client->payout([['payee' => '200030000', 'amount' => 100]], 'USD');
+            self::fail('A payout went out with no payout key');
+        } catch (PaywayConfigException $e) {
+            self::assertSame("PayWay payouts need ABA's payout key (payoutKey), as an RSA public key", $e->getMessage());
+        }
+        self::assertSame([], $http->calls);
+    }
+
+    public function testSplitsAQrAmongBeneficiariesAsBase64JsonInTheHash(): void
+    {
+        $http = FakeHttp::answering(['status' => ['code' => '0'], 'qrString' => '000201']);
+        $this->client($http)->generateQr(amount: 344, currency: 'USD', lifetimeMin: 5, tranId: 'bqsplit', payout: [['payee' => '201030101', 'amount' => 172], ['payee' => '012538302', 'amount' => 172]]);
+        $body = $http->last()['body'];
+        self::assertSame('[{"account":"201030101","amount":1.72},{"account":"012538302","amount":1.72}]', base64_decode($body['payout'], true));
+        $fields = ['20261115064807', 'ec000262', 'bqsplit', '3.44', '', '', '', '', '', 'purchase', 'abapay_khqr', '', '', 'USD', '', '', $body['payout'], '5', 'template3_color'];
+        self::assertSame(base64_encode(hash_hmac('sha512', implode('', $fields), self::$apiKey, true)), $body['hash']);
+    }
+
+    public function testRefusesASplitThatDoesNotAddUpBeforeSendingAnything(): void
+    {
+        $http = FakeHttp::answering(['status' => ['code' => '0'], 'qrString' => '000201']);
+        try {
+            $this->client($http)->generateQr(amount: 350, currency: 'USD', lifetimeMin: 5, payout: [['payee' => '201030101', 'amount' => 172]]);
+            self::fail('A split that does not add up went out');
+        } catch (PaywayInputException $e) {
+            self::assertSame('amount', $e->problem);
+        }
+        self::assertSame([], $http->calls);
     }
 
     public function testKeepsOnlyAnAbaAddressAsTheAppLink(): void

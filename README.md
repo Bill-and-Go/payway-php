@@ -122,6 +122,34 @@ Ask `refundedSoFar` before every refund, so one sent before a crash is never sen
 `refund` with no refund key, or one that is not an RSA public key, throws `PaywayConfigException`
 and sends nothing: fix the key, do not try again.
 
+## Payouts
+
+Payouts pay the shop's beneficiaries out of its settlement account. They need ABA's RSA public key
+for payouts (`payoutKey`, a PEM; one pasted in one line is fine), and every beneficiary must be
+whitelisted first: a payout names only whitelisted ABA accounts and merchants (by MID).
+
+```php
+$payway = new PaywayClient(['merchantId' => 'ec000262', 'apiKey' => $apiKey, 'payoutKey' => $abaPayoutPem, 'sandbox' => true]);
+
+$payway->addPayoutBeneficiary('200030000');                     // a PaywayBeneficiary, status 'active'
+$payway->setPayoutBeneficiaryStatus('200030000', 'inactive');   // stop paying it
+
+$out = $payway->payout(
+    beneficiaries: [['payee' => '200030000', 'amount' => 172], ['payee' => '012538302', 'amount' => 172]],  // $1.72 each
+    currency: 'USD',
+    tranId: 'po20261115001',   // yours, up to 20 characters; PayWay refuses a repeat
+);
+$out->amount;                  // 344, minor units
+```
+
+The total must reach 100 riel or 0.01 dollars, and a payout takes at most ten beneficiaries; a payout
+that breaks one of these is refused before anything is sent. A QR can be split the same way:
+`generateQr(…, payout: [...])` sends the beneficiaries with the QR, and their amounts must add up to
+the QR's `amount`.
+
+A payout with no answer does not say whether money moved: there is no payout check call yet, so do
+not send the same `tranId` again blindly (PayWay refuses a repeat).
+
 ## Callbacks
 
 ABA PayWay posts to your callback when a payment moves. Treat it as a doorbell: **ask
@@ -139,6 +167,7 @@ All classes are in `BasilBook\Payway`. Every exception extends
 | `merchantId` | ABA's merchant ID (`merchant_id`) |
 | `apiKey` | The merchant's API key; every `hash` is made with it |
 | `refundKey` | ABA's RSA public key for refunds, PEM; only refunds need it |
+| `payoutKey` | ABA's RSA public key for payouts (the beneficiary calls and `payout`), PEM; only those need it. Not yet confirmed whether it is the same key as `refundKey` |
 | `sandbox` | `true`: `https://checkout-sandbox.payway.com.kh`; else `https://checkout.payway.com.kh` |
 | `baseUrl` | Another host (a proxy, a test server); wins over `sandbox` |
 | `timeoutMs` | 10000 (the default Guzzle client only) |
@@ -151,12 +180,15 @@ All classes are in `BasilBook\Payway`. Every exception extends
 
 | Method | Returns | |
 |---|---|---|
-| `generateQr(int $amount, string $currency, int $lifetimeMin, ?string $tranId = null, string $format = 'string', array $image = [], ?string $template = null)` | `PaywayQr` | `generate-qr`, KHQR only (`abapay_khqr`). Throws `PaywayInputException` (`format`, then `currency`; nothing sent), `PaywayRefusedException`, `PaywayUnreachableException` |
+| `generateQr(int $amount, string $currency, int $lifetimeMin, ?string $tranId = null, string $format = 'string', array $image = [], ?string $template = null, ?array $payout = null)` | `PaywayQr` | `generate-qr`, KHQR only. `$payout` splits the payment: `[['payee' => …, 'amount' => …], …]`, which must add up to `$amount` (`abapay_khqr`). Throws `PaywayInputException` (`format`, then `currency`; nothing sent), `PaywayRefusedException`, `PaywayUnreachableException` |
 | `checkQr(string $tranId)` | `'pending'\|'paid'\|'failed'` | `check-transaction-2`. Never throws |
 | `checkTransaction(string $tranId, ?string $currency = null)` | `?PaywayTransaction` | Null on no clear answer. `refunded` is read when `$currency` is given. Never throws |
 | `refundedSoFar(string $tranId, string $currency)` | `?int` | Minor units already given back. Never throws |
 | `refund(string $tranId, int $amount, string $currency)` | `PaywayRefundOutcome` | The refund API. `PaywayConfigException` when the refund key is missing or not an RSA public key; never throws otherwise |
 | `checkRefundDetails(?string $probeTranId = null)` | `PaywayRefundCheck` | A probe refund for a transaction that does not exist; `PTL36` is the yes. Never throws |
+| `addPayoutBeneficiary(string $payee)` | `PaywayBeneficiary` | Whitelists an account or a MID (`add-whitelist-payout`): `PaywayInputException` (`payee`), `PaywayConfigException` (no payout key), `PaywayRefusedException`, `PaywayUnreachableException`. Nothing is sent when the first two apply |
+| `setPayoutBeneficiaryStatus(string $payee, string $status)` | `PaywayBeneficiary` | `'active'` or `'inactive'` (`update-whitelist-status`). The same exceptions, with `status` as a problem too |
+| `payout(array $beneficiaries, string $currency, ?string $tranId = null)` | `PaywayPayout` | Pays out (`direct-payment/merchant/payout`). `PaywayInputException` (`currency`, `beneficiaries`, `amount`, `payee`), `PaywayConfigException`, `PaywayRefusedException`, `PaywayUnreachableException` |
 | `baseUrl()` | `string` | The host in use |
 
 `payment_status_code` reads as: 0 paid, 3 or 7 failed, anything else pending (4 is refunded:
@@ -181,8 +213,10 @@ character, anything outside printable ASCII, or a backslash anywhere in it: a re
 trusted to send a payer somewhere else.
 
 Constants: `URL`, `SANDBOX_URL`, `CURRENCIES`, `PATHS` (`generateQr`, `checkTransaction`,
-`refund`), `REFUND_WORDS` (PayWay's refund codes in words for a person), `REFUND_RETRY` (`PTL168`,
-`11`, `429`: try again).
+`refund`, `addPayoutBeneficiary`, `setPayoutBeneficiaryStatus`, `payout`), `REFUND_WORDS` (PayWay's
+refund codes in words for a person), `REFUND_RETRY` (`PTL168`, `11`, `429`: try again),
+`PAYOUT_MINIMUM` (`KHR` 100, `USD` 0.01: the least a payout may total, in major units) and
+`PAYOUT_MAX_BENEFICIARIES` (10).
 
 ### Results
 
@@ -190,15 +224,20 @@ Constants: `URL`, `SANDBOX_URL`, `CURRENCIES`, `PATHS` (`generateQr`, `checkTran
 - `PaywayTransaction`: `status`, `paymentStatusCode`, `paymentStatus`, `refunded` (minor units or null), `data` (the whole `data` PayWay sent).
 - `PaywayRefundOutcome`: `kind` (`refunded`, `refused`, `no_answer`), and when refused `code` and `words`.
 - `PaywayRefundCheck`: `ok`, and when not, `problem` (`refund_key_bad`, `no_answer`, `refused_key`, `refused_merchant`, `not_set_up`, `refused`) and `code`.
+- `PaywayBeneficiary`: `payee`, `name`, `currency`, `type` (`Merchant` or `ABA Account`), `status` (`'active'`, `'inactive'` or null), `createdAt`, `data`.
+- `PaywayPayout`: `tranId`, `transactionId`, `externalReference`, `approval`, `transactionDate`, `amount` (minor units or null), `currency`, `beneficiaries` (`PaywayPaidBeneficiary`: `payoutId`, `payee`, `name`, `amount`, `currency`), `traceId`.
+
+A payout's beneficiaries are input as `['payee' => '200030000', 'amount' => 172]`: an ABA account or
+a MID, and minor units.
 
 ### Exceptions
 
 | Class | When | Carries |
 |---|---|---|
-| `PaywayInputException` | Not riel or dollars, or a format that is not `'string'`/`'image'`; nothing sent | `problem`: `currency`, `format` |
+| `PaywayInputException` | Not riel or dollars, a format that is not `'string'`/`'image'`, a payee that is not digits, an amount under PayWay's minimum, not whole or a split that does not add up, no or too many beneficiaries, a status that is not `'active'`/`'inactive'`; nothing sent | `problem`: `currency`, `format`, `payee`, `amount`, `beneficiaries`, `status` |
 | `PaywayRefusedException` | generate-qr answered no (`1` API key, `6`/`102` server not whitelisted, `12` money, `23` KHQR off, `44` over the limit, `47` under 100 riel, `96` unknown merchant) | `paywayCode` (also `getCode()`), `paywayMessage` |
 | `PaywayUnreachableException` | generate-qr got no answer, or not JSON | `status` |
-| `PaywayConfigException` | No refund key for a refund, a key that is not RSA, no HTTP client | |
+| `PaywayConfigException` | No refund key for a refund, no payout key for a payout or a whitelist call, a key that is not RSA, no HTTP client | |
 
 ## The same calls as the TypeScript
 
@@ -207,6 +246,8 @@ Constants: `URL`, `SANDBOX_URL`, `CURRENCIES`, `PATHS` (`generateQr`, `checkTran
 | `new PaywayClient(config)` | `new PaywayClient($config)` |
 | `generateQr({ amount, currency, lifetimeMin, tranId, format, image, template })` | `generateQr(amount:, currency:, lifetimeMin:, tranId:, format:, image:, template:)` |
 | `checkQr`, `checkTransaction`, `refundedSoFar`, `refund`, `checkRefundDetails` | the same names |
+| `addPayoutBeneficiary(payee)`, `setPayoutBeneficiaryStatus(payee, status)`, `payout({ beneficiaries, currency, tranId })` | `addPayoutBeneficiary($payee)`, `setPayoutBeneficiaryStatus($payee, $status)`, `payout(beneficiaries:, currency:, tranId:)` |
+| `generateQr({ …, payout })` | `generateQr(…, payout:)` |
 | `client.baseUrl` | `$client->baseUrl()` |
 | `paywayHash`, `paywayReqTime`, `paywayMerchantAuth`, `paywayRefundPublicKey`, `paywayRefundPem`, `paywayTranId` | `PaywayClient::hash`, `reqTime`, `merchantAuth`, `refundPublicKey`, `refundPem`, `tranId` |
 | `abaDeeplink`, `paywayCheckoutUrl`, `paywayTakes` | `PaywayClient::abaDeeplink`, `checkoutUrl`, `takes` |
@@ -221,9 +262,26 @@ keeps `code` for itself); a `Date` is a `DateTimeImmutable`; a promise is the va
 TypeScript also has a `send` hook (and `paywayPost`) to reach PayWay its own way; here a PSR-18
 client of your own does that.
 
+## Not yet confirmed
+
+The payout calls are from ABA's documentation. None has been answered by ABA yet, so each of these
+is read as the docs say and may change once one is:
+
+- The payout's `hash` is hex HMAC-SHA512, as its sample writes it (`hash_hmac` with no base64); every other call's hash is base64.
+- `payoutKey` is ABA's "RSA public key provided by ABA" for the beneficiary calls and `payout`. Whether it is the same key as `refundKey` is not known.
+- Whitelist success is code `00`. The docs list only failure codes; a reply with a `data` and no code is read as success.
+- Payout success is code `0` (the sample) or `00`, both read as success. The docs' spelling of the MID field, `mid_acccount`, is read, and `mid_account` too.
+- A payee is read as digits only (the samples use 9-digit accounts and 15-digit MIDs).
+- Amounts in the hash are written as JavaScript writes them (`3.44`, and `2` for whole dollars); the docs do not say whether `2.00` is wanted.
+- The minimum applies to the total only (100 riel, 0.01 dollars, as the docs say). The ten-beneficiary limit is PayWay's code `25`. A split's total must equal the QR's amount, as payout code `92` suggests, and a QR's `payout` is at most 255 characters once base64, as its `maxLength` says.
+- A split's payees must be whitelisted too, as the docs say. The package does not check that; PayWay's answer does.
+
+The payout calls and the QR's split are written from the docs alone. Refunds, the QR and the check
+are confirmed on ABA's sandbox (see Sandbox and production).
+
 ## Requirements
 
-- PHP 8.1 or later, `ext-json`, `ext-openssl` (refunds).
+- PHP 8.1 or later, `ext-json`, `ext-openssl` (refunds and payouts).
 - A PSR-18 client and PSR-17 factories, or `guzzlehttp/guzzle`.
 - `ext-gd` only to draw a PNG when PayWay sends no picture.
 

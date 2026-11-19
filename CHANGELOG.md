@@ -4,6 +4,17 @@ All notable changes to `basilbook/payway`. Versions follow [Semantic Versioning]
 and move in step with the npm twin, `@basilbook/payway`: the same version for the same calls and the
 same behavior.
 
+## Unreleased
+
+Payouts, from ABA's documentation (not yet confirmed by an answer from ABA; see the README). The same
+change as `@basilbook/payway`'s Unreleased entry.
+
+- `addPayoutBeneficiary`, `setPayoutBeneficiaryStatus` and `payout`: whitelist a beneficiary, switch it on or off, and pay the beneficiaries out (`['payee' => …, 'amount' => …]`, minor units).
+- `generateQr(…, payout: …)`: split a QR's payment among beneficiaries; they must add up to the QR's amount.
+- `PaywayConfig` `payoutKey`: ABA's RSA public key for payouts. A payout or whitelist call without it is a `PaywayConfigException`, sent nothing.
+- `PaywayInputException` gains the problems `payee`, `amount`, `beneficiaries` and `status`.
+- Results `PaywayBeneficiary`, `PaywayPayout`, `PaywayPaidBeneficiary`; constants `PaywayClient::PAYOUT_MINIMUM`, `::PAYOUT_MAX_BENEFICIARIES`.
+
 ## 0.1.0 (unreleased)
 
 The first release: the same calls as `@basilbook/payway` 0.1.0, checked against the TypeScript's test

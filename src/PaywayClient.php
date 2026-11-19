@@ -18,8 +18,9 @@ use Psr\Http\Message\StreamFactoryInterface;
 
 /**
  * One shop's ABA PayWay merchant: a KHQR for an amount (`generateQr`), whether it was paid
- * (`checkQr`, `checkTransaction`), refunds (`refund`, `refundedSoFar`, `checkRefundDetails`), and
- * the signing PayWay checks. Every amount in and out is integer minor units with its currency;
+ * (`checkQr`, `checkTransaction`), refunds (`refund`, `refundedSoFar`, `checkRefundDetails`),
+ * payouts (`addPayoutBeneficiary`, `setPayoutBeneficiaryStatus`, `payout`), and the signing PayWay
+ * checks. Every amount in and out is integer minor units with its currency;
  * PayWay is sent major units (4.5), as it documents.
  *
  * The PHP twin of `PaywayClient` in `@basilbook/payway`: the same calls, the same requests, the
@@ -35,12 +36,22 @@ final class PaywayClient
     /** The monies PayWay's QR takes. */
     public const CURRENCIES = ['KHR', 'USD'];
 
-    /** PayWay's paths, as ABA documents them. Refund confirmed against ABA's sandbox on 2026-11-12: path, body, hash, RSA. */
+    /** PayWay's paths, as ABA documents them. Refund confirmed against ABA's sandbox on 2026-11-12: path, body, hash, RSA. The payout paths are from ABA's documentation only (not yet confirmed). */
     public const PATHS = [
         'generateQr' => '/api/payment-gateway/v1/payments/generate-qr',
         'checkTransaction' => '/api/payment-gateway/v1/payments/check-transaction-2',
         'refund' => '/api/merchant-portal/merchant-access/online-transaction/refund',
+        'addPayoutBeneficiary' => '/api/merchant-portal/merchant-access/whitelist-account/add-whitelist-payout',
+        'setPayoutBeneficiaryStatus' => '/api/merchant-portal/merchant-access/whitelist-account/update-whitelist-status',
+        'payout' => '/api/payment-gateway/v2/direct-payment/merchant/payout',
     ];
+
+    /** PayWay's payout rules, in major units: the least a payout may total (100 riel, 0.01 dollars), and the most beneficiaries one takes. */
+    public const PAYOUT_MINIMUM = ['KHR' => 100, 'USD' => 0.01];
+    public const PAYOUT_MAX_BENEFICIARIES = 10;
+
+    /** The longest `payout` a QR takes, once base64 (PayWay's `maxLength`). */
+    private const QR_PAYOUT_MAX = 255;
 
     /**
      * PayWay's refund codes, in words for a person who refunds by hand; PayWay's own message
@@ -103,8 +114,9 @@ final class PaywayClient
      * @param 'string'|'image'     $format      'image': the text and an image of it (`image`, `imageFrom`).
      * @param array<string, mixed> $image       How to draw the image when PayWay sends none: `type`, `size`, `margin`, `errorCorrection` (`Khqr::image`).
      * @param string|null          $template    PayWay's `qr_image_template`. `template3_color` unless given.
+     * @param list<array{payee: string, amount: int}>|null $payout Split the payment: these beneficiaries get their amounts (minor units) of it. They must add up to `$amount`; up to ten.
      *
-     * @throws PaywayInputException       `format`, then `currency`: nothing was sent.
+     * @throws PaywayInputException       `format`, then `currency`, then the split: nothing was sent.
      * @throws PaywayRefusedException     PayWay made no QR, with its code.
      * @throws PaywayUnreachableException PayWay did not answer.
      */
@@ -116,6 +128,7 @@ final class PaywayClient
         string $format = 'string',
         array $image = [],
         ?string $template = null,
+        ?array $payout = null,
     ): PaywayQr {
         if ($format !== 'string' && $format !== 'image') {
             throw new PaywayInputException('format', "A QR is asked as 'string' or 'image', not '{$format}'");
@@ -123,6 +136,7 @@ final class PaywayClient
         if (!self::takes($currency)) {
             throw new PaywayInputException('currency', "ABA PayWay QR takes riel and US dollars only, not {$currency}");
         }
+        $split = $payout === null ? null : $this->split($payout, $amount, $currency);
         $tranId ??= self::tranId('bq', $this->now());
         $fields = [
             'req_time' => self::reqTime($this->now()),
@@ -135,13 +149,13 @@ final class PaywayClient
             'lifetime' => $lifetimeMin,
             'qr_image_template' => $template ?? 'template3_color',
         ];
-        // The documented order; the fields not sent are empty in it.
+        // The documented order; the fields not sent are empty in it (the third empty one after `currency` is `payout`).
         $hash = self::hash($this->config->apiKey, [
             $fields['req_time'], $fields['merchant_id'], $fields['tran_id'], Currency::jsNumber($fields['amount']),
-            '', '', '', '', '', $fields['purchase_type'], $fields['payment_option'], '', '', $fields['currency'], '', '', '',
+            '', '', '', '', '', $fields['purchase_type'], $fields['payment_option'], '', '', $fields['currency'], '', '', $split ?? '',
             (string) $fields['lifetime'], $fields['qr_image_template'],
         ]);
-        $body = $this->send(self::PATHS['generateQr'], $fields + ['hash' => $hash]);
+        $body = $this->send(self::PATHS['generateQr'], $fields + ($split !== null ? ['payout' => $split] : []) + ['hash' => $hash]);
         if ($body === null) {
             throw new PaywayUnreachableException('PayWay did not answer generate-qr');
         }
@@ -285,6 +299,126 @@ final class PaywayClient
         };
     }
 
+    /**
+     * Whitelists an ABA account or an ABA merchant (its MID) so a payout can name it
+     * (`add-whitelist-payout`). `merchant_auth` is `{ mc_id, payee }` encrypted with ABA's payout
+     * key; `hash` is base64(HMAC-SHA512(request_time + merchant_auth, the API key)). A new
+     * beneficiary is active.
+     *
+     * @throws PaywayInputException       `payee`: nothing was sent.
+     * @throws PaywayConfigException      No readable payout key: nothing was sent.
+     * @throws PaywayRefusedException     PayWay refused, with its code.
+     * @throws PaywayUnreachableException PayWay did not answer.
+     */
+    public function addPayoutBeneficiary(string $payee): PaywayBeneficiary
+    {
+        self::checkPayee($payee);
+        $key = $this->payoutKey();
+        $requestTime = self::reqTime($this->now());
+        $merchantAuth = self::merchantAuth($key, ['mc_id' => $this->config->merchantId, 'payee' => $payee]);
+        $body = $this->send(self::PATHS['addPayoutBeneficiary'], $this->whitelistBody($requestTime, $merchantAuth));
+        return self::beneficiaryAnswer($body, $payee, 'add-whitelist-payout', 'add the beneficiary');
+    }
+
+    /**
+     * Turns a whitelisted beneficiary on (`active`) or off (`inactive`), so it is or is not paid
+     * (`update-whitelist-status`). The same signing and errors as `addPayoutBeneficiary`.
+     *
+     * @param 'active'|'inactive' $status
+     *
+     * @throws PaywayInputException       `payee`, then `status`: nothing was sent.
+     * @throws PaywayConfigException      No readable payout key: nothing was sent.
+     * @throws PaywayRefusedException     PayWay refused, with its code.
+     * @throws PaywayUnreachableException PayWay did not answer.
+     */
+    public function setPayoutBeneficiaryStatus(string $payee, string $status): PaywayBeneficiary
+    {
+        self::checkPayee($payee);
+        if ($status !== 'active' && $status !== 'inactive') {
+            throw new PaywayInputException('status', "A beneficiary is 'active' or 'inactive', not '{$status}'");
+        }
+        $key = $this->payoutKey();
+        $requestTime = self::reqTime($this->now());
+        $merchantAuth = self::merchantAuth($key, ['mc_id' => $this->config->merchantId, 'payee' => $payee, 'status' => $status === 'active' ? 1 : 0]);
+        $body = $this->send(self::PATHS['setPayoutBeneficiaryStatus'], $this->whitelistBody($requestTime, $merchantAuth));
+        return self::beneficiaryAnswer($body, $payee, 'update-whitelist-status', "change the beneficiary's status");
+    }
+
+    /**
+     * Pays the beneficiaries out of the shop's settlement account (`direct-payment/merchant/payout`).
+     * Amounts are minor units; the total is their sum and must reach PayWay's minimum (100 riel,
+     * 0.01 dollars). `beneficiaries` is RSA-encrypted with the payout key as `{ account, amount }` in
+     * major units; `hash` is hex HMAC-SHA512 of merchant_id, tran_id, beneficiaries, amount,
+     * custom_fields (none sent, so empty) and currency. No answer does not mean nothing moved: there
+     * is no payout check call yet, and PayWay refuses a repeated `$tranId` (codes `4`, `83`).
+     *
+     * @param list<array{payee: string, amount: int}> $beneficiaries
+     * @param string|null                            $tranId       Your `tran_id` (up to 20 characters). One is made unless given.
+     *
+     * @throws PaywayInputException       A rule is broken (`currency`, `beneficiaries`, `amount`, `payee`): nothing was sent.
+     * @throws PaywayConfigException      No readable payout key: nothing was sent.
+     * @throws PaywayRefusedException     PayWay made no payout, with its code.
+     * @throws PaywayUnreachableException PayWay did not answer.
+     */
+    public function payout(array $beneficiaries, string $currency, ?string $tranId = null): PaywayPayout
+    {
+        if (!self::takes($currency)) {
+            throw new PaywayInputException('currency', "A payout is in riel or US dollars, not {$currency}");
+        }
+        self::checkBeneficiaries($beneficiaries);
+        $amount = $this->major(array_sum(array_column($beneficiaries, 'amount')), $currency);
+        $least = self::PAYOUT_MINIMUM[$currency] ?? 0;
+        if ($amount < $least) {
+            throw new PaywayInputException('amount', "A payout is at least {$least} {$currency}, not {$amount} {$currency}");
+        }
+        $key = $this->payoutKey();
+        $id = $tranId ?? self::tranId('po', $this->now());
+        $encrypted = self::encrypt($key, Json::encode(array_map(
+            fn (array $item): array => ['account' => $item['payee'], 'amount' => $this->major($item['amount'], $currency)],
+            $beneficiaries,
+        )));
+        $hash = self::payoutHash($this->config->apiKey, [$this->config->merchantId, $id, $encrypted, Currency::jsNumber($amount), '', $currency]);
+        $body = $this->send(self::PATHS['payout'], [
+            'merchant_id' => $this->config->merchantId,
+            'tran_id' => $id,
+            'beneficiaries' => $encrypted,
+            'amount' => $amount,
+            'currency' => $currency,
+            'hash' => $hash,
+        ]);
+        if ($body === null) {
+            throw new PaywayUnreachableException('PayWay did not answer payout');
+        }
+        $status = self::objectOf($body['status'] ?? null);
+        $code = Json::code($status['code'] ?? null);
+        if ($code !== '0' && $code !== '00') {
+            $said = self::text($status['message'] ?? null);
+            throw new PaywayRefusedException($code, $said, 'PayWay did not pay out' . ($code !== '' ? " (code {$code})" : '') . ($said !== null && $said !== '' ? ": {$said}" : ''));
+        }
+        $listed = is_array($body['beneficiaries'] ?? null) ? $body['beneficiaries'] : [];
+        return new PaywayPayout(
+            tranId: $id,
+            transactionId: self::text($body['transaction_id'] ?? null),
+            externalReference: self::text($body['external_reference'] ?? null),
+            approval: self::text($body['apv'] ?? null),
+            transactionDate: self::text($body['transaction_date'] ?? null),
+            amount: $this->minor($body['transaction_amount'] ?? null, $currency),
+            currency: self::text($body['transaction_currency'] ?? null) ?? $currency,
+            beneficiaries: array_map(function (mixed $item) use ($currency): PaywayPaidBeneficiary {
+                $paid = self::objectOf($item);
+                return new PaywayPaidBeneficiary(
+                    payoutId: self::text($paid['payout_id'] ?? null),
+                    // The docs spell the field `mid_acccount` (three c's); `mid_account` is read too.
+                    payee: self::text($paid['mid_acccount'] ?? null) ?? self::text($paid['mid_account'] ?? null) ?? '',
+                    name: self::text($paid['name'] ?? null),
+                    amount: $this->minor($paid['amount'] ?? null, $currency),
+                    currency: self::text($paid['currency'] ?? null),
+                );
+            }, $listed),
+            traceId: self::text($status['trace_id'] ?? null),
+        );
+    }
+
     // --- The package functions (`paywayHash`, `paywayTranId`, …), the package word dropped. ---
 
     /**
@@ -316,12 +450,23 @@ final class PaywayClient
      */
     public static function merchantAuth(string|\OpenSSLAsymmetricKey $key, array $payload): string
     {
+        return self::encrypt($key, Json::encode($payload));
+    }
+
+    /**
+     * `$text` encrypted with ABA's RSA public key, PKCS#1 v1.5, in pieces of the key's size less 11
+     * bytes, joined, base64: PayWay's `merchant_auth`, and a payout's `beneficiaries`.
+     *
+     * @throws PaywayConfigException When `$key` is not an RSA public key.
+     */
+    private static function encrypt(string|\OpenSSLAsymmetricKey $key, string $text): string
+    {
         $key = is_string($key) ? self::refundPublicKey($key) : $key;
         $details = $key === null ? false : openssl_pkey_get_details($key);
         if ($key === null || $details === false || ($details['type'] ?? null) !== OPENSSL_KEYTYPE_RSA) {
             throw new PaywayConfigException('That is not an RSA public key');
         }
-        $bytes = Json::encode($payload);
+        $bytes = $text;
         $size = intdiv((int) ($details['bits'] ?? 1024), 8) - 11;
         $out = '';
         foreach (str_split($bytes, $size) as $part) {
@@ -437,7 +582,136 @@ final class PaywayClient
         return in_array($currency, self::CURRENCIES, true);
     }
 
-    // --- The rest is private. ---
+    /**
+     * A payout's `hash`: hex HMAC-SHA512 of the fields joined with nothing. Not base64 like the other
+     * hashes: the payout's own sample writes it as `hash_hmac(…)` (not yet confirmed).
+     *
+     * @param list<string> $fields
+     */
+    private static function payoutHash(string $apiKey, array $fields): string
+    {
+        return hash_hmac('sha512', implode('', $fields), $apiKey);
+    }
+
+    /** A reply's object, or an empty one when it is not an object. */
+    private static function objectOf(mixed $value): array
+    {
+        return is_array($value) ? $value : [];
+    }
+
+    /** A reply's field as text, or null when it is not text. */
+    private static function text(mixed $value): ?string
+    {
+        return is_string($value) ? $value : null;
+    }
+
+    /** A payee is an ABA account or a merchant's MID: digits only. Refused before anything is sent. */
+    private static function checkPayee(mixed $payee): void
+    {
+        if (!is_string($payee) || preg_match('/^\d+$/D', $payee) !== 1) {
+            throw new PaywayInputException('payee', 'A beneficiary is an ABA account or merchant ID, digits only, not \'' . (is_string($payee) ? $payee : '') . '\'');
+        }
+    }
+
+    /** One to ten beneficiaries, each a payee of digits and an amount: a whole number of minor units above zero. */
+    private static function checkBeneficiaries(array $items): void
+    {
+        if ($items === []) {
+            throw new PaywayInputException('beneficiaries', 'A payout needs at least one beneficiary');
+        }
+        if (count($items) > self::PAYOUT_MAX_BENEFICIARIES) {
+            throw new PaywayInputException('beneficiaries', 'A payout takes at most ' . self::PAYOUT_MAX_BENEFICIARIES . ' beneficiaries, not ' . count($items));
+        }
+        foreach ($items as $item) {
+            self::checkPayee(is_array($item) ? ($item['payee'] ?? null) : null);
+            $amount = is_array($item) ? ($item['amount'] ?? null) : null;
+            if (!is_int($amount) || $amount <= 0) {
+                throw new PaywayInputException('amount', "A beneficiary's amount is a whole number of minor units above zero");
+            }
+        }
+    }
+
+    /**
+     * A whitelist call's answer: the beneficiary when PayWay says it worked (code `00`, or no code
+     * with a `data`), else a refusal with PayWay's code and words. No answer at all is unreachable.
+     *
+     * @param array<string, mixed>|null $body
+     */
+    private static function beneficiaryAnswer(?array $body, string $payee, string $call, string $refusal): PaywayBeneficiary
+    {
+        if ($body === null) {
+            throw new PaywayUnreachableException("PayWay did not answer {$call}");
+        }
+        $status = self::objectOf($body['status'] ?? null);
+        $code = Json::code($status['code'] ?? null);
+        $said = self::text($status['message'] ?? null);
+        $data = is_array($body['data'] ?? null) ? $body['data'] : null;
+        if ($data !== null && ($code === '00' || $code === '0' || $code === '')) {
+            $flag = Json::code($data['status'] ?? null);
+            return new PaywayBeneficiary(
+                payee: self::text($data['payee'] ?? null) ?? $payee,
+                name: self::text($data['name'] ?? null),
+                currency: self::text($data['currency'] ?? null),
+                type: self::text($data['type'] ?? null),
+                status: $flag === '1' ? 'active' : ($flag === '0' ? 'inactive' : null),
+                createdAt: self::text($data['created_at'] ?? null),
+                data: $data,
+            );
+        }
+        throw new PaywayRefusedException($code, $said, "PayWay did not {$refusal}" . ($code !== '' ? " (code {$code})" : '') . ($said !== null && $said !== '' ? ": {$said}" : ''));
+    }
+
+    /** A PayWay amount in major units, as minor units; null when it is not a number. */
+    private function minor(mixed $value, string $currency): ?int
+    {
+        return is_int($value) || is_float($value) ? Currency::toMinor($value, $this->decimals($currency)) : null;
+    }
+
+    /**
+     * A split as PayWay's `payout`: the beneficiaries in major units, base64 JSON. They must add up
+     * to the QR's amount.
+     *
+     * @param list<array{payee: string, amount: int}> $items
+     *
+     * @throws PaywayInputException Nothing was sent.
+     */
+    private function split(array $items, int $amount, string $currency): string
+    {
+        self::checkBeneficiaries($items);
+        $sum = array_sum(array_column($items, 'amount'));
+        if ($sum !== $amount) {
+            throw new PaywayInputException('amount', "The split adds up to {$sum}, not the QR's amount {$amount}");
+        }
+        $encoded = base64_encode(Json::encode(array_map(
+            fn (array $item): array => ['account' => $item['payee'], 'amount' => $this->major($item['amount'], $currency)],
+            $items,
+        )));
+        if (strlen($encoded) > self::QR_PAYOUT_MAX) {
+            throw new PaywayInputException('beneficiaries', 'The split is too long for PayWay: ' . self::QR_PAYOUT_MAX . ' characters once base64');
+        }
+        return $encoded;
+    }
+
+    /** A whitelist call's body: `merchant_auth` with the request time, hashed as ABA documents it (base64). */
+    private function whitelistBody(string $requestTime, string $merchantAuth): array
+    {
+        return [
+            'request_time' => $requestTime,
+            'merchant_id' => $this->config->merchantId,
+            'merchant_auth' => $merchantAuth,
+            'hash' => self::hash($this->config->apiKey, [$requestTime, $merchantAuth]),
+        ];
+    }
+
+    /** The payout key read as an RSA public key. Without one, a payout call is a config error and nothing is sent. */
+    private function payoutKey(): \OpenSSLAsymmetricKey
+    {
+        $key = self::refundPublicKey($this->config->payoutKey ?? '');
+        if ($key === null) {
+            throw new PaywayConfigException("PayWay payouts need ABA's payout key (payoutKey), as an RSA public key");
+        }
+        return $key;
+    }
 
     /**
      * One POST to PayWay. The answer is read as JSON whatever the HTTP status (PayWay answers

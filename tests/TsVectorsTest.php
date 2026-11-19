@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BasilBook\Payway\Tests;
 
+use BasilBook\Khqr\Currency;
 use BasilBook\Payway\Exception\PaywayException;
 use BasilBook\Payway\PaywayClient;
 use PHPUnit\Framework\TestCase;
@@ -40,6 +41,7 @@ final class TsVectorsTest extends TestCase
         $now = new \DateTimeImmutable($v['now']);
         return new PaywayClient($extra + $v['config'] + [
             'refundKey' => $v['refundKey'],
+            'payoutKey' => $v['payoutKey'],
             'now' => static fn (): \DateTimeImmutable => $now,
             'log' => static function (string $level, string $message) use (&$logs): void {
                 $logs[] = [$level, $message];
@@ -75,6 +77,7 @@ final class TsVectorsTest extends TestCase
                     format: $p['format'] ?? 'string',
                     image: $p['image'] ?? [],
                     template: $p['template'] ?? null,
+                    payout: $p['payout'] ?? null,
                 );
             } catch (\Throwable $e) {
                 self::assertThrewTheSame($case, $e, $case['name']);
@@ -162,6 +165,90 @@ final class TsVectorsTest extends TestCase
         }
     }
 
+    /** The payouts: the requests the TypeScript sent (encrypted fields as their size), and what it answered or threw. */
+    public function testPaysOutAndWhitelistsAsTheTypeScriptDoes(): void
+    {
+        $v = self::vectors();
+        foreach ($v['payout'] as $case) {
+            $client = self::client($case['answers'], $case['extra'] ?? [], $logs, $http);
+            $p = $case['params'];
+            try {
+                $result = $client->payout($p['beneficiaries'], $p['currency'], $p['tranId'] ?? null);
+            } catch (\Throwable $e) {
+                self::assertThrewTheSame($case, $e, $case['name']);
+                self::assertSame($case['requests'], self::masked($http->requests), $case['name']);
+                self::assertHashesHold($http->requests, $v['config']['apiKey'], $case['name']);
+                self::assertSame($case['logs'], $logs, $case['name']);
+                continue;
+            }
+            self::assertArrayNotHasKey('error', $case, "{$case['name']}: TypeScript threw " . ($case['message'] ?? ''));
+            self::assertEquals($case['result'], self::plain($result), $case['name']);
+            self::assertSame($case['requests'], self::masked($http->requests), $case['name']);
+            self::assertHashesHold($http->requests, $v['config']['apiKey'], $case['name']);
+            self::assertSame($case['logs'], $logs, $case['name']);
+        }
+        foreach ($v['beneficiary'] as $case) {
+            $client = self::client($case['answers'], $case['extra'] ?? [], $logs, $http);
+            try {
+                $result = $client->{$case['call']}(...$case['args']);
+            } catch (\Throwable $e) {
+                self::assertThrewTheSame($case, $e, $case['name']);
+                self::assertSame($case['requests'], self::masked($http->requests), $case['name']);
+                self::assertHashesHold($http->requests, $v['config']['apiKey'], $case['name']);
+                self::assertSame($case['logs'], $logs, $case['name']);
+                continue;
+            }
+            self::assertArrayNotHasKey('error', $case, "{$case['name']}: TypeScript threw " . ($case['message'] ?? ''));
+            self::assertEquals($case['result'], self::plain($result), $case['name']);
+            self::assertSame($case['requests'], self::masked($http->requests), $case['name']);
+            self::assertHashesHold($http->requests, $v['config']['apiKey'], $case['name']);
+            self::assertSame($case['logs'], $logs, $case['name']);
+        }
+    }
+
+    /** A result as the vectors write it: objects as their public properties, so both languages compare the same. */
+    private static function plain(mixed $value): mixed
+    {
+        if (is_object($value)) {
+            return array_map(self::plain(...), get_object_vars($value));
+        }
+        return is_array($value) ? array_map(self::plain(...), $value) : $value;
+    }
+
+    /** The requests as the vectors record them: an encrypted field as its size in bytes (its padding is random), and the hash left out with it. */
+    private static function masked(array $requests): array
+    {
+        return array_map(static function (array $request): array {
+            foreach (['merchant_auth', 'beneficiaries'] as $field) {
+                if (array_key_exists($field, $request['body'])) {
+                    $request['body'][$field] = ['encrypted' => strlen((string) base64_decode((string) $request['body'][$field], true))];
+                    $request['body']['hash'] = '<hash>';
+                }
+            }
+            return $request;
+        }, $requests);
+    }
+
+    /**
+     * Each hash over the bytes that were sent: a whitelist call's base64 one, and a payout's hex one
+     * (the fields in the order the docs give).
+     *
+     * @param list<array{url: string, body: array<string, mixed>, authorization: string|null}> $requests
+     */
+    private static function assertHashesHold(array $requests, string $apiKey, string $label): void
+    {
+        foreach ($requests as $request) {
+            $body = $request['body'];
+            if (array_key_exists('merchant_auth', $body)) {
+                self::assertSame(PaywayClient::hash($apiKey, [$body['request_time'], $body['merchant_auth']]), $body['hash'], $label);
+            }
+            if (array_key_exists('beneficiaries', $body)) {
+                $expected = hash_hmac('sha512', implode('', [$body['merchant_id'], $body['tran_id'], $body['beneficiaries'], Currency::jsNumber($body['amount']), '', $body['currency']]), $apiKey);
+                self::assertSame($expected, $body['hash'], $label);
+            }
+        }
+    }
+
     public function testSignsAndReadsAsTheTypeScriptDoes(): void
     {
         $v = self::vectors();
@@ -196,5 +283,7 @@ final class TsVectorsTest extends TestCase
         self::assertSame($c['PAYWAY_PATHS'], PaywayClient::PATHS);
         self::assertSame($c['PAYWAY_REFUND_WORDS'], PaywayClient::REFUND_WORDS);
         self::assertSame($c['PAYWAY_REFUND_RETRY'], PaywayClient::REFUND_RETRY);
+        self::assertSame($c['PAYWAY_PAYOUT_MINIMUM'], PaywayClient::PAYOUT_MINIMUM);
+        self::assertSame($c['PAYWAY_PAYOUT_MAX_BENEFICIARIES'], PaywayClient::PAYOUT_MAX_BENEFICIARIES);
     }
 }
