@@ -142,8 +142,10 @@ $out = $payway->payout(
 $out->amount;                  // 344, minor units
 ```
 
-The total must reach 100 riel or 0.01 dollars, and a payout takes at most ten beneficiaries; a payout
-that breaks one of these is refused before anything is sent. A QR can be split the same way:
+The total must reach 100 riel or 0.01 dollars, and a payout takes at most ten beneficiaries; `tranId` is
+at most 20 characters, and the beneficiaries must fit 1000 characters once encrypted. A payout that breaks
+one of these is refused before anything is sent. ABA's page sends every answer as HTTP 200; only status
+code `0` is a payout that was paid, and any other code throws `PaywayRefusedException` with it. A QR can be split the same way:
 `generateQr(…, payout: [...])` sends the beneficiaries with the QR, and their amounts must add up to
 the QR's `amount`.
 
@@ -234,8 +236,8 @@ a MID, and minor units.
 
 | Class | When | Carries |
 |---|---|---|
-| `PaywayInputException` | Not riel or dollars, a format that is not `'string'`/`'image'`, a payee that is not digits, an amount under PayWay's minimum, not whole or a split that does not add up, no or too many beneficiaries, a status that is not `'active'`/`'inactive'`; nothing sent | `problem`: `currency`, `format`, `payee`, `amount`, `beneficiaries`, `status` |
-| `PaywayRefusedException` | generate-qr answered no (`1` API key, `6`/`102` server not whitelisted, `12` money, `23` KHQR off, `44` over the limit, `47` under 100 riel, `96` unknown merchant) | `paywayCode` (also `getCode()`), `paywayMessage` |
+| `PaywayInputException` | Not riel or dollars, a format that is not `'string'`/`'image'`, a payee that is not digits, an amount under PayWay's minimum, not whole or a split that does not add up, no or too many beneficiaries, a status that is not `'active'`/`'inactive'`; a payout's `tran_id` over 20 characters, or its beneficiaries over 1000 characters once encrypted; nothing sent | `problem`: `currency`, `format`, `payee`, `amount`, `beneficiaries`, `status`, `tranId` |
+| `PaywayRefusedException` | generate-qr answered no (`1` API key, `6`/`102` server not whitelisted, `12` money, `23` KHQR off, `44` over the limit, `47` under 100 riel, `96` unknown merchant; a payout with any code but `0`, e.g. `4` a repeated `tran_id`, `25` over ten beneficiaries, `37` not whitelisted, `70` the daily limit, `93` not enough money) | `paywayCode` (also `getCode()`), `paywayMessage` |
 | `PaywayUnreachableException` | generate-qr got no answer, or not JSON | `status` |
 | `PaywayConfigException` | No refund key for a refund, no payout key for a payout or a whitelist call, a key that is not RSA, no HTTP client | |
 
@@ -264,19 +266,35 @@ client of your own does that.
 
 ## Not yet confirmed
 
-The payout calls are from ABA's documentation. None has been answered by ABA yet, so each of these
-is read as the docs say and may change once one is:
+The payouts follow ABA's payout page: its endpoint, body, hash and codes. No payout has been made
+against ABA yet, so each of these is read as the page says and may change once one is:
 
-- The payout's `hash` is hex HMAC-SHA512, as its sample writes it (`hash_hmac` with no base64); every other call's hash is base64.
-- `payoutKey` is ABA's "RSA public key provided by ABA" for the beneficiary calls and `payout`. Whether it is the same key as `refundKey` is not known.
-- Whitelist success is code `00`. The docs list only failure codes; a reply with a `data` and no code is read as success.
-- Payout success is code `0` (the sample) or `00`, both read as success. The docs' spelling of the MID field, `mid_acccount`, is read, and `mid_account` too.
+- The hash is hex HMAC-SHA512 over `merchant_id`, `tran_id`, the encrypted `beneficiaries`, `amount`,
+  `custom_fields` (none sent, so empty) and `currency`, keyed with the merchant's API key. The page's
+  sample is `hash_hmac('sha512', …, $api_key)` with no base64; PayWay's purchase hash is base64. The
+  page's one example shows only `0-9a-f` characters, so the sandbox has to confirm hex.
+- The page's text says the hash is made "with public_key". In PayWay's docs that is the merchant's API
+  key, the same HMAC key as the purchase hash, and the sample calls it `$api_key`. The package hashes
+  with the API key from `apiKey`, never with `payoutKey`.
+- `amount` is sent and hashed as a JavaScript number (`3.44`, and `2` for whole dollars); the page does
+  not say whether `2.00` is wanted.
+- `payoutKey` is ABA's "RSA public key provided by ABA" for the beneficiary calls and `payout`. The page
+  does not say whether it is the same key as `refundKey`.
+- Success is status code `0`, as the page says; any other code is a refusal. Whitelist success is code
+  `00`: the whitelist pages are not the payout page, so their paths and codes are unconfirmed. A reply
+  with a `data` and no code is read as success.
+- The docs spell the MID field `mid_acccount` (three c's); `mid_account` is read too.
 - A payee is read as digits only (the samples use 9-digit accounts and 15-digit MIDs).
-- Amounts in the hash are written as JavaScript writes them (`3.44`, and `2` for whole dollars); the docs do not say whether `2.00` is wanted.
-- The minimum applies to the total only (100 riel, 0.01 dollars, as the docs say). The ten-beneficiary limit is PayWay's code `25`. A split's total must equal the QR's amount, as payout code `92` suggests, and a QR's `payout` is at most 255 characters once base64, as its `maxLength` says.
-- A split's payees must be whitelisted too, as the docs say. The package does not check that; PayWay's answer does.
+- The minimum (100 riel, 0.01 dollars), the ten-beneficiary limit (code `25`) and the 1000-character
+  `beneficiaries` are the page's. A QR's split (`payout` on `generateQr`) is not on the payout page: its
+  total must equal the QR's amount, and it is at most 255 characters once base64, as its `maxLength`
+  says.
+- A split's payees must be whitelisted too, as the docs say. The package does not check that; PayWay's
+  answer does.
+- Not on the page, so not confirmed: the production host, the whitelist and status endpoints, refunds
+  in the payout's terms, and when the money settles.
 
-The payout calls and the QR's split are written from the docs alone. Refunds, the QR and the check
+The payout calls and the QR's split are written from ABA's documentation. Refunds, the QR and the check
 are confirmed on ABA's sandbox (see Sandbox and production).
 
 ## Requirements

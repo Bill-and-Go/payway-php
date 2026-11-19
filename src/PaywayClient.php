@@ -52,6 +52,9 @@ final class PaywayClient
 
     /** The longest `payout` a QR takes, once base64 (PayWay's `maxLength`). */
     private const QR_PAYOUT_MAX = 255;
+    /** PayWay's payout limits on the wire: `tran_id` at most 20 characters, `beneficiaries` (encrypted, base64) at most 1000. */
+    private const PAYOUT_TRAN_ID_MAX = 20;
+    private const PAYOUT_BENEFICIARIES_MAX = 1000;
 
     /**
      * PayWay's refund codes, in words for a person who refunds by hand; PayWay's own message
@@ -371,12 +374,18 @@ final class PaywayClient
         if ($amount < $least) {
             throw new PaywayInputException('amount', "A payout is at least {$least} {$currency}, not {$amount} {$currency}");
         }
+        if ($tranId !== null && strlen($tranId) > self::PAYOUT_TRAN_ID_MAX) {
+            throw new PaywayInputException('tranId', "A payout's tran_id is at most " . self::PAYOUT_TRAN_ID_MAX . ' characters, not ' . strlen($tranId));
+        }
         $key = $this->payoutKey();
         $id = $tranId ?? self::tranId('po', $this->now());
         $encrypted = self::encrypt($key, Json::encode(array_map(
             fn (array $item): array => ['account' => $item['payee'], 'amount' => $this->major($item['amount'], $currency)],
             $beneficiaries,
         )));
+        if (strlen($encrypted) > self::PAYOUT_BENEFICIARIES_MAX) {
+            throw new PaywayInputException('beneficiaries', 'The beneficiaries are ' . strlen($encrypted) . ' characters once encrypted; PayWay takes at most ' . self::PAYOUT_BENEFICIARIES_MAX);
+        }
         $hash = self::payoutHash($this->config->apiKey, [$this->config->merchantId, $id, $encrypted, Currency::jsNumber($amount), '', $currency]);
         $body = $this->send(self::PATHS['payout'], [
             'merchant_id' => $this->config->merchantId,
@@ -391,7 +400,7 @@ final class PaywayClient
         }
         $status = self::objectOf($body['status'] ?? null);
         $code = Json::code($status['code'] ?? null);
-        if ($code !== '0' && $code !== '00') {
+        if ($code !== '0') {
             $said = self::text($status['message'] ?? null);
             throw new PaywayRefusedException($code, $said, 'PayWay did not pay out' . ($code !== '' ? " (code {$code})" : '') . ($said !== null && $said !== '' ? ": {$said}" : ''));
         }

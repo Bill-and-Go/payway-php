@@ -432,6 +432,33 @@ final class PaywayTest extends TestCase
         self::assertSame($hash, $call['body']['hash']);
     }
 
+    public function testRefusesAPayoutWhoseTranIdOrEncryptedBeneficiariesAreTooLongBeforeSending(): void
+    {
+        $http = FakeHttp::answering([]);
+        $client = $this->client($http);
+        try {
+            $client->payout([['payee' => '200030000', 'amount' => 100]], 'USD', str_repeat('x', 21));
+            self::fail('A payout went out with a tran_id over 20 characters');
+        } catch (PaywayInputException $e) {
+            self::assertSame('tranId', $e->problem);
+        }
+        try {
+            // Encrypted, the list must fit PayWay's 1000 characters: a long payee is the way to go over.
+            $client->payout([['payee' => str_repeat('9', 600), 'amount' => 100]], 'USD');
+            self::fail('A payout went out with beneficiaries over 1000 characters');
+        } catch (PaywayInputException $e) {
+            self::assertSame('beneficiaries', $e->problem);
+        }
+        self::assertSame([], $http->calls);
+    }
+
+    public function testOnlyCodeZeroIsAPayoutThatWasPaid(): void
+    {
+        $http = FakeHttp::answering(['status' => ['code' => '00', 'message' => 'x']]);
+        $this->expectException(PaywayRefusedException::class);
+        $this->client($http)->payout([['payee' => '200030000', 'amount' => 100]], 'USD');
+    }
+
     public function testRefusesAPayoutBeforeSendingWhenItBreaksAPayWayRule(): void
     {
         $http = FakeHttp::answering([]);

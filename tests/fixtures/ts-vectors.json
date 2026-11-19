@@ -2112,7 +2112,7 @@
       "answers": [
         {
           "status": 200,
-          "body": "{\"transaction_amount\":20900,\"transaction_currency\":\"KHR\",\"beneficiaries\":[{\"payout_id\":\"1\",\"mid_acccount\":\"200030000\",\"amount\":20900,\"currency\":\"KHR\"}],\"status\":{\"code\":\"00\"}}"
+          "body": "{\"transaction_amount\":20900,\"transaction_currency\":\"KHR\",\"beneficiaries\":[{\"payout_id\":\"1\",\"mid_acccount\":\"200030000\",\"amount\":20900,\"currency\":\"KHR\"}],\"status\":{\"code\":\"0\"}}"
         }
       ],
       "extra": {},
