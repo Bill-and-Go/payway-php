@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace BasilBook\Payway;
 
-/** A beneficiary of a payout that was paid, as PayWay reports it (`PaywayPaidBeneficiary` in `@basilbook/payway`). */
+/** A beneficiary of a payout that was paid, as PayWay reports it (`PaywayPaidBeneficiary` in `@bill-and-go/payway`). */
 final class PaywayPaidBeneficiary
 {
     /**

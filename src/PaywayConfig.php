@@ -7,7 +7,7 @@ namespace BasilBook\Payway;
 /**
  * One shop's ABA PayWay merchant. Passed in, never read from the environment: where the values
  * come from (a vault, a settings table, env) is the calling app's business. Never log it.
- * The PHP twin of `PaywayConfig` in `@basilbook/payway`, with the same keys.
+ * The PHP twin of `PaywayConfig` in `@bill-and-go/payway`, with the same keys.
  */
 final class PaywayConfig
 {

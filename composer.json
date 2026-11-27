@@ -1,18 +1,18 @@
 {
-    "name": "basilbook/payway",
-    "description": "ABA PayWay for PHP: a KHQR for an amount (string or image), whether it was paid, refunds, and PayWay's signing. Framework-free, PSR-18. The PHP twin of @basilbook/payway.",
+    "name": "bill-and-go/payway",
+    "description": "ABA PayWay for PHP: a KHQR for an amount (string or image), whether it was paid, refunds, and PayWay's signing. Framework-free, PSR-18. The PHP twin of @bill-and-go/payway.",
     "type": "library",
     "license": "MIT",
     "keywords": ["payway", "aba", "aba-bank", "khqr", "cambodia", "payments", "psr-18"],
-    "homepage": "https://github.com/basilbook/payway-php",
+    "homepage": "https://github.com/Bill-and-Go/payway-php",
     "authors": [
-        { "name": "BasilBook", "homepage": "https://github.com/basilbook" }
+        { "name": "bill&go", "homepage": "https://github.com/Bill-and-Go" }
     ],
     "require": {
         "php": ">=8.1",
         "ext-json": "*",
         "ext-openssl": "*",
-        "basilbook/khqr": "^0.1",
+        "bill-and-go/khqr": "^0.1",
         "psr/http-client": "^1.0",
         "psr/http-factory": "^1.0",
         "psr/http-message": "^1.1 || ^2.0"
@@ -35,7 +35,7 @@
         {
             "type": "path",
             "url": "../khqr",
-            "options": { "symlink": false, "versions": { "basilbook/khqr": "0.1.0" } }
+            "options": { "symlink": false, "versions": { "bill-and-go/khqr": "0.1.0" } }
         }
     ],
     "scripts": {

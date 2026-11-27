@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace BasilBook\Payway;
 
-/** A KHQR for one amount, as PayWay hands it back (`PaywayQr` in `@basilbook/payway`). */
+/** A KHQR for one amount, as PayWay hands it back (`PaywayQr` in `@bill-and-go/payway`). */
 final class PaywayQr
 {
     public const FROM_PAYWAY = 'payway';

@@ -10,7 +10,7 @@ use BasilBook\Payway\PaywayClient;
 use PHPUnit\Framework\TestCase;
 
 /**
- * What the TypeScript `@basilbook/payway` sent, returned and threw for the same calls and the same
+ * What the TypeScript `@bill-and-go/payway` sent, returned and threw for the same calls and the same
  * answers from PayWay (tests/fixtures/ts-vectors.json, written by packages/php-vectors.mjs from the
  * built package). PHP must do exactly the same: a failure here is a difference between the two.
  */

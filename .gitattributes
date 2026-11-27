@@ -1,4 +1,4 @@
-# What `composer require basilbook/payway` downloads: src/, README, CHANGELOG, LICENSE.
+# What `composer require bill-and-go/payway` downloads: src/, README, CHANGELOG, LICENSE.
 /tests               export-ignore
 /phpunit.xml.dist    export-ignore
 /.gitattributes      export-ignore

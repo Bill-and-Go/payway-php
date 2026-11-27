@@ -1,13 +1,13 @@
 # Changelog
 
 All notable changes to `basilbook/payway`. Versions follow [Semantic Versioning](https://semver.org/)
-and move in step with the npm twin, `@basilbook/payway`: the same version for the same calls and the
+and move in step with the npm twin, `@bill-and-go/payway`: the same version for the same calls and the
 same behavior.
 
 ## 0.2.0 — 2026-11-19
 
 Payouts, from ABA's documentation (not yet confirmed by an answer from ABA; see the README). The same
-change as `@basilbook/payway` 0.2.0.
+change as `@bill-and-go/payway` 0.2.0.
 
 - `addPayoutBeneficiary`, `setPayoutBeneficiaryStatus` and `payout`: whitelist a beneficiary, switch it on or off, and pay the beneficiaries out (`['payee' => …, 'amount' => …]`, minor units).
 - `generateQr(…, payout: …)`: split a QR's payment among beneficiaries; they must add up to the QR's amount.
@@ -18,7 +18,7 @@ change as `@basilbook/payway` 0.2.0.
 
 ## 0.1.0 — 2026-11-16
 
-The first release: the same calls as `@basilbook/payway` 0.1.0, checked against the TypeScript's test
+The first release: the same calls as `@bill-and-go/payway` 0.1.0, checked against the TypeScript's test
 vectors.
 
 - `PaywayClient`: `generateQr` (KHQR text, or an image with `format: 'image'`), `checkQr`, `checkTransaction`, `refundedSoFar`, `refund`, `checkRefundDetails`, over PSR-18.

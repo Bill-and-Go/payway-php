@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace BasilBook\Payway;
 
-/** A whitelisted beneficiary, as PayWay's whitelist calls answer it (`PaywayBeneficiary` in `@basilbook/payway`). */
+/** A whitelisted beneficiary, as PayWay's whitelist calls answer it (`PaywayBeneficiary` in `@bill-and-go/payway`). */
 final class PaywayBeneficiary
 {
     /**

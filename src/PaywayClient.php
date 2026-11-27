@@ -23,7 +23,7 @@ use Psr\Http\Message\StreamFactoryInterface;
  * checks. Every amount in and out is integer minor units with its currency;
  * PayWay is sent major units (4.5), as it documents.
  *
- * The PHP twin of `PaywayClient` in `@basilbook/payway`: the same calls, the same requests, the
+ * The PHP twin of `PaywayClient` in `@bill-and-go/payway`: the same calls, the same requests, the
  * same readings of PayWay's answers. Its package functions are the static methods here, the
  * package word dropped (`paywayHash` is `PaywayClient::hash`).
  */

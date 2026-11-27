@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace BasilBook\Payway;
 
-/** A payout that PayWay made, with amounts in minor units (`PaywayPayout` in `@basilbook/payway`). */
+/** A payout that PayWay made, with amounts in minor units (`PaywayPayout` in `@bill-and-go/payway`). */
 final class PaywayPayout
 {
     /**

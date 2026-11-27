@@ -1,15 +1,15 @@
-# basilbook/payway
+# bill-and-go/payway
 
 ABA PayWay for PHP: a KHQR for an amount from a shop's own PayWay merchant (as the text or as an
 image), whether it was paid, refunds, and the signing PayWay checks. No framework: give it the
 merchant's details and, if you like, your own PSR-18 HTTP client. Your credentials are passed in,
 never read from the environment.
 
-Made by BasilBook, MIT licensed; Bill&Go takes its PayWay payments with the npm twin,
-[`@basilbook/payway`](https://www.npmjs.com/package/@basilbook/payway). **The two have the same
+Made by bill&go, MIT licensed; BasilBook takes its PayWay payments with the npm twin,
+[`@bill-and-go/payway`](https://www.npmjs.com/package/@bill-and-go/payway). **The two have the same
 calls, with the same names, the same results and the same errors**, and the tests check PHP sends
 the very bytes the TypeScript sends. KHQR itself (make, read, md5, image) is
-[`basilbook/khqr`](../khqr/README.md); the whole family is listed in
+[`bill-and-go/khqr`](../khqr/README.md); the whole family is listed in
 [packages/README.md](../../README.md).
 
 - [Install](#install)
@@ -28,7 +28,7 @@ the very bytes the TypeScript sends. KHQR itself (make, read, md5, image) is
 ## Install
 
 ```bash
-composer require basilbook/payway guzzlehttp/guzzle
+composer require bill-and-go/payway guzzlehttp/guzzle
 ```
 
 Guzzle is only the default HTTP client. With your own PSR-18 client and PSR-17 factories (Symfony
@@ -243,7 +243,7 @@ a MID, and minor units.
 
 ## The same calls as the TypeScript
 
-| TypeScript (`@basilbook/payway`) | PHP |
+| TypeScript (`@bill-and-go/payway`) | PHP |
 |---|---|
 | `new PaywayClient(config)` | `new PaywayClient($config)` |
 | `generateQr({ amount, currency, lifetimeMin, tranId, format, image, template })` | `generateQr(amount:, currency:, lifetimeMin:, tranId:, format:, image:, template:)` |
@@ -307,7 +307,7 @@ are confirmed on ABA's sandbox (see Sandbox and production).
 
 ```bash
 cd packages/php/payway
-composer install       # takes basilbook/khqr from ../khqr
+composer install       # takes bill-and-go/khqr from ../khqr
 composer test
 ```
 

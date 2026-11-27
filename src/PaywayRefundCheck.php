@@ -6,7 +6,7 @@ namespace BasilBook\Payway;
 
 /**
  * Whether the refund details work (`PaywayClient::checkRefundDetails`): PayWay read a probe refund
- * through to "not found" — or why not (`PaywayRefundCheck` in `@basilbook/payway`).
+ * through to "not found" — or why not (`PaywayRefundCheck` in `@bill-and-go/payway`).
  */
 final class PaywayRefundCheck
 {

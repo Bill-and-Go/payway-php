@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace BasilBook\Payway;
 
 /**
- * What PayWay's refund API answered (`PaywayRefundOutcome` in `@basilbook/payway`):
+ * What PayWay's refund API answered (`PaywayRefundOutcome` in `@bill-and-go/payway`):
  * - `refunded`: `status.code` "00"; the money is on its way back to the payer.
  * - `refused`: a clear no, with PayWay's code and words for a person. Not worth trying again.
  * - `no_answer`: nothing, a 5xx, or "try again" (`PTL168`, two refunds at once): try again later.

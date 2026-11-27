@@ -6,7 +6,7 @@ namespace BasilBook\Payway;
 
 /**
  * check-transaction-2's answer, read: the status, PayWay's code for it, and what has been
- * refunded (`PaywayTransaction` in `@basilbook/payway`).
+ * refunded (`PaywayTransaction` in `@bill-and-go/payway`).
  */
 final class PaywayTransaction
 {
