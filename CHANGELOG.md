@@ -1,9 +1,16 @@
 # Changelog
 
-All notable changes to `basilbook/payway`. Versions follow [Semantic Versioning](https://semver.org/)
+All notable changes to `bill-and-go/payway` (`basilbook/payway` until 0.1.1). Versions follow [Semantic Versioning](https://semver.org/)
 and move in step with the npm twin, `@bill-and-go/payway`: the same version for the same calls and the
 same behavior.
 
+
+## 0.1.1
+
+Renamed: the package is `bill-and-go/payway` on Packagist, from `github.com/Bill-and-Go/payway-php`, made
+by bill&go. `basilbook/payway` is abandoned for it. Nothing else changed: the namespace, the calls and
+their behavior are as in 0.1.0. To move, `composer remove basilbook/payway` and `composer require
+bill-and-go/payway`.
 ## 0.2.0 — 2026-11-19
 
 Payouts, from ABA's documentation (not yet confirmed by an answer from ABA; see the README). The same
